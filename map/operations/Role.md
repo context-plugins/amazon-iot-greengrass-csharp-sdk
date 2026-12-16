@@ -12,6 +12,7 @@ Accessor: `client.Role` · Source: `src/AmazonIotGreengrass/Api/Role.cs` · 3 op
 - **Signature**: `AssociateRoleToGroup(AssociateRoleToGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `AssociateRoleToGroupResponse`
+- **Result**: `Task<ApiResult<AssociateRoleToGroupResponse, AssociateRoleToGroupError>> AssociateRoleToGroupAsResult(AssociateRoleToGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateRoleToGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Role` · Source: `src/AmazonIotGreengrass/Api/Role.cs` · 3 op
 - **Signature**: `DisassociateRoleFromGroup(DisassociateRoleFromGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `DisassociateRoleFromGroupResponse`
+- **Result**: `Task<ApiResult<DisassociateRoleFromGroupResponse, DisassociateRoleFromGroupError>> DisassociateRoleFromGroupAsResult(DisassociateRoleFromGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateRoleFromGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Role` · Source: `src/AmazonIotGreengrass/Api/Role.cs` · 3 op
 - **Signature**: `GetAssociatedRole(GetAssociatedRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `GetAssociatedRoleResponse`
+- **Result**: `Task<ApiResult<GetAssociatedRoleResponse, GetAssociatedRoleError>> GetAssociatedRoleAsResult(GetAssociatedRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAssociatedRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

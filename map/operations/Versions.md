@@ -12,6 +12,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateConnectorDefinitionVersion(CreateConnectorDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectorDefinitionId`
 - **Returns**: `CreateConnectorDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<CreateConnectorDefinitionVersionResponse, CreateConnectorDefinitionVersionError>> CreateConnectorDefinitionVersionAsResult(CreateConnectorDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateConnectorDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateCoreDefinitionVersion(CreateCoreDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDefinitionId`
 - **Returns**: `CreateCoreDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<CreateCoreDefinitionVersionResponse, CreateCoreDefinitionVersionError>> CreateCoreDefinitionVersionAsResult(CreateCoreDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCoreDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateDeviceDefinitionVersion(CreateDeviceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeviceDefinitionId`
 - **Returns**: `CreateDeviceDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<CreateDeviceDefinitionVersionResponse, CreateDeviceDefinitionVersionError>> CreateDeviceDefinitionVersionAsResult(CreateDeviceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDeviceDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateFunctionDefinitionVersion(CreateFunctionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FunctionDefinitionId`
 - **Returns**: `CreateFunctionDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<CreateFunctionDefinitionVersionResponse, CreateFunctionDefinitionVersionError>> CreateFunctionDefinitionVersionAsResult(CreateFunctionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFunctionDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateGroupVersion(CreateGroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `CreateGroupVersionResponse`
+- **Result**: `Task<ApiResult<CreateGroupVersionResponse, CreateGroupVersionError>> CreateGroupVersionAsResult(CreateGroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateGroupVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateLoggerDefinitionVersion(CreateLoggerDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `LoggerDefinitionId`
 - **Returns**: `CreateLoggerDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<CreateLoggerDefinitionVersionResponse, CreateLoggerDefinitionVersionError>> CreateLoggerDefinitionVersionAsResult(CreateLoggerDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLoggerDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateResourceDefinitionVersion(CreateResourceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceDefinitionId`
 - **Returns**: `CreateResourceDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<CreateResourceDefinitionVersionResponse, CreateResourceDefinitionVersionError>> CreateResourceDefinitionVersionAsResult(CreateResourceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateResourceDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +138,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `CreateSubscriptionDefinitionVersion(CreateSubscriptionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionDefinitionId`
 - **Returns**: `CreateSubscriptionDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<CreateSubscriptionDefinitionVersionResponse, CreateSubscriptionDefinitionVersionError>> CreateSubscriptionDefinitionVersionAsResult(CreateSubscriptionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubscriptionDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -149,6 +157,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `ConnectorDefinitionId`, `ConnectorDefinitionVersionId`
 - **Query params (wire ← C#)**: `NextToken` ← `NextToken`
 - **Returns**: `GetConnectorDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<GetConnectorDefinitionVersionResponse, GetConnectorDefinitionVersionError>> GetConnectorDefinitionVersionAsResult(GetConnectorDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetConnectorDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +174,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `GetCoreDefinitionVersion(GetCoreDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDefinitionId`, `CoreDefinitionVersionId`
 - **Returns**: `GetCoreDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<GetCoreDefinitionVersionResponse, GetCoreDefinitionVersionError>> GetCoreDefinitionVersionAsResult(GetCoreDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCoreDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -182,6 +192,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `DeviceDefinitionId`, `DeviceDefinitionVersionId`
 - **Query params (wire ← C#)**: `NextToken` ← `NextToken`
 - **Returns**: `GetDeviceDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<GetDeviceDefinitionVersionResponse, GetDeviceDefinitionVersionError>> GetDeviceDefinitionVersionAsResult(GetDeviceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeviceDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -199,6 +210,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `FunctionDefinitionId`, `FunctionDefinitionVersionId`
 - **Query params (wire ← C#)**: `NextToken` ← `NextToken`
 - **Returns**: `GetFunctionDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<GetFunctionDefinitionVersionResponse, GetFunctionDefinitionVersionError>> GetFunctionDefinitionVersionAsResult(GetFunctionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFunctionDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -215,6 +227,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `GetGroupVersion(GetGroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`, `GroupVersionId`
 - **Returns**: `GetGroupVersionResponse`
+- **Result**: `Task<ApiResult<GetGroupVersionResponse, GetGroupVersionError>> GetGroupVersionAsResult(GetGroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGroupVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -232,6 +245,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `LoggerDefinitionId`, `LoggerDefinitionVersionId`
 - **Query params (wire ← C#)**: `NextToken` ← `NextToken`
 - **Returns**: `GetLoggerDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<GetLoggerDefinitionVersionResponse, GetLoggerDefinitionVersionError>> GetLoggerDefinitionVersionAsResult(GetLoggerDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLoggerDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -248,6 +262,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
 - **Signature**: `GetResourceDefinitionVersion(GetResourceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceDefinitionId`, `ResourceDefinitionVersionId`
 - **Returns**: `GetResourceDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<GetResourceDefinitionVersionResponse, GetResourceDefinitionVersionError>> GetResourceDefinitionVersionAsResult(GetResourceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourceDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -265,6 +280,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `SubscriptionDefinitionId`, `SubscriptionDefinitionVersionId`
 - **Query params (wire ← C#)**: `NextToken` ← `NextToken`
 - **Returns**: `GetSubscriptionDefinitionVersionResponse`
+- **Result**: `Task<ApiResult<GetSubscriptionDefinitionVersionResponse, GetSubscriptionDefinitionVersionError>> GetSubscriptionDefinitionVersionAsResult(GetSubscriptionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSubscriptionDefinitionVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -282,6 +298,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `Arn`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListComponentVersionsResponse`
+- **Result**: `Task<ApiResult<ListComponentVersionsResponse, ListComponentVersions2Error>> ListComponentVersions2AsResult(ListComponentVersions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListComponentVersions2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -303,6 +320,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `ConnectorDefinitionId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListConnectorDefinitionVersionsResponse`
+- **Result**: `Task<ApiResult<ListConnectorDefinitionVersionsResponse, ListConnectorDefinitionVersionsError>> ListConnectorDefinitionVersionsAsResult(ListConnectorDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListConnectorDefinitionVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -320,6 +338,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `CoreDefinitionId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListCoreDefinitionVersionsResponse`
+- **Result**: `Task<ApiResult<ListCoreDefinitionVersionsResponse, ListCoreDefinitionVersionsError>> ListCoreDefinitionVersionsAsResult(ListCoreDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCoreDefinitionVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -337,6 +356,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `DeviceDefinitionId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListDeviceDefinitionVersionsResponse`
+- **Result**: `Task<ApiResult<ListDeviceDefinitionVersionsResponse, ListDeviceDefinitionVersionsError>> ListDeviceDefinitionVersionsAsResult(ListDeviceDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDeviceDefinitionVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -354,6 +374,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `FunctionDefinitionId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListFunctionDefinitionVersionsResponse`
+- **Result**: `Task<ApiResult<ListFunctionDefinitionVersionsResponse, ListFunctionDefinitionVersionsError>> ListFunctionDefinitionVersionsAsResult(ListFunctionDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFunctionDefinitionVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -371,6 +392,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `GroupId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListGroupVersionsResponse`
+- **Result**: `Task<ApiResult<ListGroupVersionsResponse, ListGroupVersionsError>> ListGroupVersionsAsResult(ListGroupVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGroupVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -388,6 +410,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `LoggerDefinitionId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListLoggerDefinitionVersionsResponse`
+- **Result**: `Task<ApiResult<ListLoggerDefinitionVersionsResponse, ListLoggerDefinitionVersionsError>> ListLoggerDefinitionVersionsAsResult(ListLoggerDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLoggerDefinitionVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -405,6 +428,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `ResourceDefinitionId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListResourceDefinitionVersionsResponse`
+- **Result**: `Task<ApiResult<ListResourceDefinitionVersionsResponse, ListResourceDefinitionVersionsError>> ListResourceDefinitionVersionsAsResult(ListResourceDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListResourceDefinitionVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -422,6 +446,7 @@ Accessor: `client.Versions` · Source: `src/AmazonIotGreengrass/Api/Versions.cs`
   - required: `SubscriptionDefinitionId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListSubscriptionDefinitionVersionsResponse`
+- **Result**: `Task<ApiResult<ListSubscriptionDefinitionVersionsResponse, ListSubscriptionDefinitionVersionsError>> ListSubscriptionDefinitionVersionsAsResult(ListSubscriptionDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSubscriptionDefinitionVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -56,6 +56,32 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// Get Bulk Deployment Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetBulkDeploymentStatusResponse"/> of <see cref="GetBulkDeploymentStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the status of a bulk deployment.
+    /// </remarks>
+    public Task<ApiResult<GetBulkDeploymentStatusResponse, GetBulkDeploymentStatusError>> GetBulkDeploymentStatusAsResult(GetBulkDeploymentStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/greengrass/bulk/deployments/{BulkDeploymentId}/status"),
+            [new TemplateParam("BulkDeploymentId", request.BulkDeploymentId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetBulkDeploymentStatusResponse>(),
+            GetBulkDeploymentStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Deployment Status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class Operations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/greengrass/groups/{GroupId}/deployments/{DeploymentId}/status"),
+            [new TemplateParam("DeploymentId", request.DeploymentId), new TemplateParam("GroupId", request.GroupId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetDeploymentStatusResponse>(),
+            GetDeploymentStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Deployment Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetDeploymentStatusResponse"/> of <see cref="GetDeploymentStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the status of a deployment.
+    /// </remarks>
+    public Task<ApiResult<GetDeploymentStatusResponse, GetDeploymentStatusError>> GetDeploymentStatusAsResult(GetDeploymentStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/greengrass/groups/{GroupId}/deployments/{DeploymentId}/status"),
             [new TemplateParam("DeploymentId", request.DeploymentId), new TemplateParam("GroupId", request.GroupId)],
             [],
@@ -110,6 +162,32 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// Get Thing Runtime Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetThingRuntimeConfigurationResponse"/> of <see cref="GetThingRuntimeConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Get the runtime configuration of a thing.
+    /// </remarks>
+    public Task<ApiResult<GetThingRuntimeConfigurationResponse, GetThingRuntimeConfigurationError>> GetThingRuntimeConfigurationAsResult(GetThingRuntimeConfigurationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/greengrass/things/{ThingName}/runtimeconfig"),
+            [new TemplateParam("ThingName", request.ThingName)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetThingRuntimeConfigurationResponse>(),
+            GetThingRuntimeConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Bulk Deployment Detailed Reports
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,32 @@ public sealed class Operations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/greengrass/bulk/deployments/{BulkDeploymentId}/detailed-reports"),
+            [new TemplateParam("BulkDeploymentId", request.BulkDeploymentId)],
+            [new Param("MaxResults", request.MaxResults), new Param("NextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListBulkDeploymentDetailedReportsResponse>(),
+            ListBulkDeploymentDetailedReportsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Bulk Deployment Detailed Reports
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListBulkDeploymentDetailedReportsResponse"/> of <see cref="ListBulkDeploymentDetailedReportsError"/> instance.</returns>
+    /// <remarks>
+    /// Gets a paginated list of the deployments that have been started in a bulk deployment operation, and their current deployment status.
+    /// </remarks>
+    public Task<ApiResult<ListBulkDeploymentDetailedReportsResponse, ListBulkDeploymentDetailedReportsError>> ListBulkDeploymentDetailedReportsAsResult(ListBulkDeploymentDetailedReportsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/greengrass/bulk/deployments/{BulkDeploymentId}/detailed-reports"),
             [new TemplateParam("BulkDeploymentId", request.BulkDeploymentId)],
             [new Param("MaxResults", request.MaxResults), new Param("NextToken", request.NextToken)],
@@ -167,6 +271,35 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// Reset Deployments
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResetDeploymentsResponse"/> of <see cref="ResetDeploymentsError"/> instance.</returns>
+    /// <remarks>
+    /// Resets a group's deployments.
+    /// </remarks>
+    public Task<ApiResult<ResetDeploymentsResponse, ResetDeploymentsError>> ResetDeploymentsAsResult(ResetDeploymentsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/greengrass/groups/{GroupId}/deployments/$reset"),
+            [new TemplateParam("GroupId", request.GroupId)],
+            [],
+            [
+                new HeaderParam("X-Amzn-Client-Token", request.XAmznClientToken),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ResetDeploymentsResponse>(),
+            ResetDeploymentsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Stop Bulk Deployment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -194,6 +327,32 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// Stop Bulk Deployment
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="StopBulkDeploymentError"/> instance.</returns>
+    /// <remarks>
+    /// Stops the execution of a bulk deployment. This action returns a status of ''Stopping'' until the deployment is stopped. You cannot start a new bulk deployment while a previous deployment is in the ''Stopping'' state. This action doesn't rollback completed deployments or cancel pending deployments.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopBulkDeploymentError>> StopBulkDeploymentAsResult(StopBulkDeploymentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/greengrass/bulk/deployments/{BulkDeploymentId}/$stop"),
+            [new TemplateParam("BulkDeploymentId", request.BulkDeploymentId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            StopBulkDeploymentError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Thing Runtime Configuration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -208,6 +367,32 @@ public sealed class Operations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/greengrass/things/{ThingName}/runtimeconfig"),
+            [new TemplateParam("ThingName", request.ThingName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            UpdateThingRuntimeConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Thing Runtime Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="UpdateThingRuntimeConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the runtime configuration of a thing.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateThingRuntimeConfigurationError>> UpdateThingRuntimeConfigurationAsResult(UpdateThingRuntimeConfigurationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/greengrass/things/{ThingName}/runtimeconfig"),
             [new TemplateParam("ThingName", request.ThingName)],
             [],

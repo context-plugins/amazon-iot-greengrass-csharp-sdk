@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -50,6 +50,31 @@ catch (ApiException<CreateGroupCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Certificateauthorities.CreateGroupCertificateAuthorityAsResult(
+    new CreateGroupCertificateAuthorityRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGroupCertificateAuthorityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -68,6 +93,8 @@ catch (ApiException<CreateGroupCertificateAuthorityError> ex)
 **OnSuccess**: <code>[CreateGroupCertificateAuthorityResponse](src/AmazonIotGreengrass/Models/CreateGroupCertificateAuthorityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateGroupCertificateAuthorityError](src/AmazonIotGreengrass/Errors/CreateGroupCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGroupCertificateAuthorityResponse, CreateGroupCertificateAuthorityError&gt;&gt; CreateGroupCertificateAuthorityAsResult(CreateGroupCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -121,6 +148,35 @@ catch (ApiException<GetGroupCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Certificateauthorities.GetGroupCertificateAuthorityAsResult(
+    new GetGroupCertificateAuthorityRequest
+    {
+        CertificateAuthorityId = "some example string",
+        GroupId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGroupCertificateAuthorityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -139,6 +195,8 @@ catch (ApiException<GetGroupCertificateAuthorityError> ex)
 **OnSuccess**: <code>[GetGroupCertificateAuthorityResponse](src/AmazonIotGreengrass/Models/GetGroupCertificateAuthorityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetGroupCertificateAuthorityError](src/AmazonIotGreengrass/Errors/GetGroupCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGroupCertificateAuthorityResponse, GetGroupCertificateAuthorityError&gt;&gt; GetGroupCertificateAuthorityAsResult(GetGroupCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -188,6 +246,31 @@ catch (ApiException<GetGroupCertificateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Certificateauthorities.GetGroupCertificateConfigurationAsResult(
+    new GetGroupCertificateConfigurationRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGroupCertificateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -206,6 +289,8 @@ catch (ApiException<GetGroupCertificateConfigurationError> ex)
 **OnSuccess**: <code>[GetGroupCertificateConfigurationResponse](src/AmazonIotGreengrass/Models/GetGroupCertificateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetGroupCertificateConfigurationError](src/AmazonIotGreengrass/Errors/GetGroupCertificateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGroupCertificateConfigurationResponse, GetGroupCertificateConfigurationError&gt;&gt; GetGroupCertificateConfigurationAsResult(GetGroupCertificateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -255,6 +340,31 @@ catch (ApiException<ListGroupCertificateAuthoritiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Certificateauthorities.ListGroupCertificateAuthoritiesAsResult(
+    new ListGroupCertificateAuthoritiesRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGroupCertificateAuthoritiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -273,6 +383,8 @@ catch (ApiException<ListGroupCertificateAuthoritiesError> ex)
 **OnSuccess**: <code>[ListGroupCertificateAuthoritiesResponse](src/AmazonIotGreengrass/Models/ListGroupCertificateAuthoritiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListGroupCertificateAuthoritiesError](src/AmazonIotGreengrass/Errors/ListGroupCertificateAuthoritiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGroupCertificateAuthoritiesResponse, ListGroupCertificateAuthoritiesError&gt;&gt; ListGroupCertificateAuthoritiesAsResult(ListGroupCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -322,6 +434,31 @@ catch (ApiException<UpdateGroupCertificateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Certificateauthorities.UpdateGroupCertificateConfigurationAsResult(
+    new UpdateGroupCertificateConfigurationRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateGroupCertificateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -340,6 +477,8 @@ catch (ApiException<UpdateGroupCertificateConfigurationError> ex)
 **OnSuccess**: <code>[UpdateGroupCertificateConfigurationResponse](src/AmazonIotGreengrass/Models/UpdateGroupCertificateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateGroupCertificateConfigurationError](src/AmazonIotGreengrass/Errors/UpdateGroupCertificateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateGroupCertificateConfigurationResponse, UpdateGroupCertificateConfigurationError&gt;&gt; UpdateGroupCertificateConfigurationAsResult(UpdateGroupCertificateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +531,30 @@ catch (ApiException<AssociateServiceRoleToAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.AssociateServiceRoleToAccountAsResult(new AssociateServiceRoleToAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateServiceRoleToAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +573,8 @@ catch (ApiException<AssociateServiceRoleToAccountError> ex)
 **OnSuccess**: <code>[AssociateServiceRoleToAccountResponse](src/AmazonIotGreengrass/Models/AssociateServiceRoleToAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[AssociateServiceRoleToAccountError](src/AmazonIotGreengrass/Errors/AssociateServiceRoleToAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateServiceRoleToAccountResponse, AssociateServiceRoleToAccountError&gt;&gt; AssociateServiceRoleToAccountAsResult(AssociateServiceRoleToAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -459,6 +624,31 @@ catch (ApiException<BatchAssociateClientDeviceWithCoreDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.BatchAssociateClientDeviceWithCoreDeviceAsResult(
+    new BatchAssociateClientDeviceWithCoreDeviceRequest { CoreDeviceThingName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateClientDeviceWithCoreDeviceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -477,6 +667,8 @@ catch (ApiException<BatchAssociateClientDeviceWithCoreDeviceError> ex)
 **OnSuccess**: <code>[BatchAssociateClientDeviceWithCoreDeviceResponse](src/AmazonIotGreengrass/Models/BatchAssociateClientDeviceWithCoreDeviceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateClientDeviceWithCoreDeviceError](src/AmazonIotGreengrass/Errors/BatchAssociateClientDeviceWithCoreDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateClientDeviceWithCoreDeviceResponse, BatchAssociateClientDeviceWithCoreDeviceError&gt;&gt; BatchAssociateClientDeviceWithCoreDeviceAsResult(BatchAssociateClientDeviceWithCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -526,6 +718,31 @@ catch (ApiException<BatchDisassociateClientDeviceFromCoreDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.BatchDisassociateClientDeviceFromCoreDeviceAsResult(
+    new BatchDisassociateClientDeviceFromCoreDeviceRequest { CoreDeviceThingName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateClientDeviceFromCoreDeviceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -544,6 +761,8 @@ catch (ApiException<BatchDisassociateClientDeviceFromCoreDeviceError> ex)
 **OnSuccess**: <code>[BatchDisassociateClientDeviceFromCoreDeviceResponse](src/AmazonIotGreengrass/Models/BatchDisassociateClientDeviceFromCoreDeviceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateClientDeviceFromCoreDeviceError](src/AmazonIotGreengrass/Errors/BatchDisassociateClientDeviceFromCoreDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateClientDeviceFromCoreDeviceResponse, BatchDisassociateClientDeviceFromCoreDeviceError&gt;&gt; BatchDisassociateClientDeviceFromCoreDeviceAsResult(BatchDisassociateClientDeviceFromCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -595,6 +814,33 @@ catch (ApiException<CancelDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CancelDeploymentAsResult(new CancelDeploymentRequest
+{
+    DeploymentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelDeploymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -613,6 +859,8 @@ catch (ApiException<CancelDeploymentError> ex)
 **OnSuccess**: <code>[CancelDeploymentResponse](src/AmazonIotGreengrass/Models/CancelDeploymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CancelDeploymentError](src/AmazonIotGreengrass/Errors/CancelDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelDeploymentResponse, CancelDeploymentError&gt;&gt; CancelDeploymentAsResult(CancelDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -661,6 +909,30 @@ catch (ApiException<CreateComponentVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateComponentVersionAsResult(new CreateComponentVersionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateComponentVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestAlreadyInProgressException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestAlreadyInProgressException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -679,6 +951,8 @@ catch (ApiException<CreateComponentVersionError> ex)
 **OnSuccess**: <code>[CreateComponentVersionResponse](src/AmazonIotGreengrass/Models/CreateComponentVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateComponentVersionError](src/AmazonIotGreengrass/Errors/CreateComponentVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateComponentVersionResponse, CreateComponentVersionError&gt;&gt; CreateComponentVersionAsResult(CreateComponentVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -727,6 +1001,30 @@ catch (ApiException<CreateConnectorDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateConnectorDefinitionAsResult(new CreateConnectorDefinitionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateConnectorDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -745,6 +1043,8 @@ catch (ApiException<CreateConnectorDefinitionError> ex)
 **OnSuccess**: <code>[CreateConnectorDefinitionResponse](src/AmazonIotGreengrass/Models/CreateConnectorDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateConnectorDefinitionError](src/AmazonIotGreengrass/Errors/CreateConnectorDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateConnectorDefinitionResponse, CreateConnectorDefinitionError&gt;&gt; CreateConnectorDefinitionAsResult(CreateConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -793,6 +1093,30 @@ catch (ApiException<CreateCoreDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateCoreDefinitionAsResult(new CreateCoreDefinitionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCoreDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -811,6 +1135,8 @@ catch (ApiException<CreateCoreDefinitionError> ex)
 **OnSuccess**: <code>[CreateCoreDefinitionResponse](src/AmazonIotGreengrass/Models/CreateCoreDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateCoreDefinitionError](src/AmazonIotGreengrass/Errors/CreateCoreDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCoreDefinitionResponse, CreateCoreDefinitionError&gt;&gt; CreateCoreDefinitionAsResult(CreateCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -859,6 +1185,30 @@ catch (ApiException<CreateDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateDeploymentAsResult(new CreateDeploymentRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDeploymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestAlreadyInProgressException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestAlreadyInProgressException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -877,6 +1227,8 @@ catch (ApiException<CreateDeploymentError> ex)
 **OnSuccess**: <code>[CreateDeploymentResponse](src/AmazonIotGreengrass/Models/CreateDeploymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateDeploymentError](src/AmazonIotGreengrass/Errors/CreateDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDeploymentResponse, CreateDeploymentError&gt;&gt; CreateDeploymentAsResult(CreateDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -925,6 +1277,30 @@ catch (ApiException<CreateDeviceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateDeviceDefinitionAsResult(new CreateDeviceDefinitionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDeviceDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -943,6 +1319,8 @@ catch (ApiException<CreateDeviceDefinitionError> ex)
 **OnSuccess**: <code>[CreateDeviceDefinitionResponse](src/AmazonIotGreengrass/Models/CreateDeviceDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateDeviceDefinitionError](src/AmazonIotGreengrass/Errors/CreateDeviceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDeviceDefinitionResponse, CreateDeviceDefinitionError&gt;&gt; CreateDeviceDefinitionAsResult(CreateDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -991,6 +1369,30 @@ catch (ApiException<CreateFunctionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateFunctionDefinitionAsResult(new CreateFunctionDefinitionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFunctionDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1009,6 +1411,8 @@ catch (ApiException<CreateFunctionDefinitionError> ex)
 **OnSuccess**: <code>[CreateFunctionDefinitionResponse](src/AmazonIotGreengrass/Models/CreateFunctionDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateFunctionDefinitionError](src/AmazonIotGreengrass/Errors/CreateFunctionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFunctionDefinitionResponse, CreateFunctionDefinitionError&gt;&gt; CreateFunctionDefinitionAsResult(CreateFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1057,6 +1461,30 @@ catch (ApiException<CreateGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateGroupAsResult(new CreateGroupRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1075,6 +1503,8 @@ catch (ApiException<CreateGroupError> ex)
 **OnSuccess**: <code>[CreateGroupResponse](src/AmazonIotGreengrass/Models/CreateGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateGroupError](src/AmazonIotGreengrass/Errors/CreateGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGroupResponse, CreateGroupError&gt;&gt; CreateGroupAsResult(CreateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1123,6 +1553,30 @@ catch (ApiException<CreateLoggerDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateLoggerDefinitionAsResult(new CreateLoggerDefinitionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLoggerDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1141,6 +1595,8 @@ catch (ApiException<CreateLoggerDefinitionError> ex)
 **OnSuccess**: <code>[CreateLoggerDefinitionResponse](src/AmazonIotGreengrass/Models/CreateLoggerDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateLoggerDefinitionError](src/AmazonIotGreengrass/Errors/CreateLoggerDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLoggerDefinitionResponse, CreateLoggerDefinitionError&gt;&gt; CreateLoggerDefinitionAsResult(CreateLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1189,6 +1645,30 @@ catch (ApiException<CreateResourceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateResourceDefinitionAsResult(new CreateResourceDefinitionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateResourceDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1207,6 +1687,8 @@ catch (ApiException<CreateResourceDefinitionError> ex)
 **OnSuccess**: <code>[CreateResourceDefinitionResponse](src/AmazonIotGreengrass/Models/CreateResourceDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateResourceDefinitionError](src/AmazonIotGreengrass/Errors/CreateResourceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateResourceDefinitionResponse, CreateResourceDefinitionError&gt;&gt; CreateResourceDefinitionAsResult(CreateResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1255,6 +1737,30 @@ catch (ApiException<CreateSoftwareUpdateJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateSoftwareUpdateJobAsResult(new CreateSoftwareUpdateJobRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSoftwareUpdateJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1273,6 +1779,8 @@ catch (ApiException<CreateSoftwareUpdateJobError> ex)
 **OnSuccess**: <code>[CreateSoftwareUpdateJobResponse](src/AmazonIotGreengrass/Models/CreateSoftwareUpdateJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateSoftwareUpdateJobError](src/AmazonIotGreengrass/Errors/CreateSoftwareUpdateJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSoftwareUpdateJobResponse, CreateSoftwareUpdateJobError&gt;&gt; CreateSoftwareUpdateJobAsResult(CreateSoftwareUpdateJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1321,6 +1829,30 @@ catch (ApiException<CreateSubscriptionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.CreateSubscriptionDefinitionAsResult(new CreateSubscriptionDefinitionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSubscriptionDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1339,6 +1871,8 @@ catch (ApiException<CreateSubscriptionDefinitionError> ex)
 **OnSuccess**: <code>[CreateSubscriptionDefinitionResponse](src/AmazonIotGreengrass/Models/CreateSubscriptionDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionDefinitionError](src/AmazonIotGreengrass/Errors/CreateSubscriptionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSubscriptionDefinitionResponse, CreateSubscriptionDefinitionError&gt;&gt; CreateSubscriptionDefinitionAsResult(CreateSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1387,6 +1921,33 @@ catch (ApiException<DeleteComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteComponentAsResult(new DeleteComponentRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1405,6 +1966,8 @@ catch (ApiException<DeleteComponentError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteComponentError](src/AmazonIotGreengrass/Errors/DeleteComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteComponentError&gt;&gt; DeleteComponentAsResult(DeleteComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1456,6 +2019,33 @@ catch (ApiException<DeleteConnectorDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteConnectorDefinitionAsResult(new DeleteConnectorDefinitionRequest
+{
+    ConnectorDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1474,6 +2064,8 @@ catch (ApiException<DeleteConnectorDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectorDefinitionError](src/AmazonIotGreengrass/Errors/DeleteConnectorDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteConnectorDefinitionError&gt;&gt; DeleteConnectorDefinitionAsResult(DeleteConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1525,6 +2117,33 @@ catch (ApiException<DeleteCoreDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteCoreDefinitionAsResult(new DeleteCoreDefinitionRequest
+{
+    CoreDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1543,6 +2162,8 @@ catch (ApiException<DeleteCoreDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteCoreDefinitionError](src/AmazonIotGreengrass/Errors/DeleteCoreDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteCoreDefinitionError&gt;&gt; DeleteCoreDefinitionAsResult(DeleteCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1594,6 +2215,33 @@ catch (ApiException<DeleteCoreDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteCoreDeviceAsResult(new DeleteCoreDeviceRequest
+{
+    CoreDeviceThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1612,6 +2260,8 @@ catch (ApiException<DeleteCoreDeviceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteCoreDeviceError](src/AmazonIotGreengrass/Errors/DeleteCoreDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteCoreDeviceError&gt;&gt; DeleteCoreDeviceAsResult(DeleteCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1663,6 +2313,33 @@ catch (ApiException<DeleteDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteDeploymentAsResult(new DeleteDeploymentRequest
+{
+    DeploymentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1681,6 +2358,8 @@ catch (ApiException<DeleteDeploymentError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteDeploymentError](src/AmazonIotGreengrass/Errors/DeleteDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteDeploymentError&gt;&gt; DeleteDeploymentAsResult(DeleteDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1732,6 +2411,33 @@ catch (ApiException<DeleteDeviceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteDeviceDefinitionAsResult(new DeleteDeviceDefinitionRequest
+{
+    DeviceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1750,6 +2456,8 @@ catch (ApiException<DeleteDeviceDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteDeviceDefinitionError](src/AmazonIotGreengrass/Errors/DeleteDeviceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDeviceDefinitionError&gt;&gt; DeleteDeviceDefinitionAsResult(DeleteDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1801,6 +2509,33 @@ catch (ApiException<DeleteFunctionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteFunctionDefinitionAsResult(new DeleteFunctionDefinitionRequest
+{
+    FunctionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1819,6 +2554,8 @@ catch (ApiException<DeleteFunctionDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteFunctionDefinitionError](src/AmazonIotGreengrass/Errors/DeleteFunctionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteFunctionDefinitionError&gt;&gt; DeleteFunctionDefinitionAsResult(DeleteFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1867,6 +2604,30 @@ catch (ApiException<DeleteGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteGroupAsResult(new DeleteGroupRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1885,6 +2646,8 @@ catch (ApiException<DeleteGroupError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteGroupError](src/AmazonIotGreengrass/Errors/DeleteGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteGroupError&gt;&gt; DeleteGroupAsResult(DeleteGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1936,6 +2699,33 @@ catch (ApiException<DeleteLoggerDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteLoggerDefinitionAsResult(new DeleteLoggerDefinitionRequest
+{
+    LoggerDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1954,6 +2744,8 @@ catch (ApiException<DeleteLoggerDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteLoggerDefinitionError](src/AmazonIotGreengrass/Errors/DeleteLoggerDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLoggerDefinitionError&gt;&gt; DeleteLoggerDefinitionAsResult(DeleteLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2005,6 +2797,33 @@ catch (ApiException<DeleteResourceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteResourceDefinitionAsResult(new DeleteResourceDefinitionRequest
+{
+    ResourceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2023,6 +2842,8 @@ catch (ApiException<DeleteResourceDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteResourceDefinitionError](src/AmazonIotGreengrass/Errors/DeleteResourceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteResourceDefinitionError&gt;&gt; DeleteResourceDefinitionAsResult(DeleteResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2074,6 +2895,33 @@ catch (ApiException<DeleteSubscriptionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DeleteSubscriptionDefinitionAsResult(new DeleteSubscriptionDefinitionRequest
+{
+    SubscriptionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2092,6 +2940,8 @@ catch (ApiException<DeleteSubscriptionDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DeleteSubscriptionDefinitionError](src/AmazonIotGreengrass/Errors/DeleteSubscriptionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteSubscriptionDefinitionError&gt;&gt; DeleteSubscriptionDefinitionAsResult(DeleteSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2143,6 +2993,33 @@ catch (ApiException<DescribeComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DescribeComponentAsResult(new DescribeComponentRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2161,6 +3038,8 @@ catch (ApiException<DescribeComponentError> ex)
 **OnSuccess**: <code>[DescribeComponentResponse](src/AmazonIotGreengrass/Models/DescribeComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DescribeComponentError](src/AmazonIotGreengrass/Errors/DescribeComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeComponentResponse, DescribeComponentError&gt;&gt; DescribeComponentAsResult(DescribeComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2209,6 +3088,30 @@ catch (ApiException<DisassociateServiceRoleFromAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.DisassociateServiceRoleFromAccountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateServiceRoleFromAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInternalServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InternalServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -2217,6 +3120,8 @@ catch (ApiException<DisassociateServiceRoleFromAccountError> ex)
 **OnSuccess**: <code>[DisassociateServiceRoleFromAccountResponse](src/AmazonIotGreengrass/Models/DisassociateServiceRoleFromAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DisassociateServiceRoleFromAccountError](src/AmazonIotGreengrass/Errors/DisassociateServiceRoleFromAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateServiceRoleFromAccountResponse, DisassociateServiceRoleFromAccountError&gt;&gt; DisassociateServiceRoleFromAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2265,6 +3170,30 @@ catch (ApiException<GetComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetComponentAsResult(new GetComponentRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2283,6 +3212,8 @@ catch (ApiException<GetComponentError> ex)
 **OnSuccess**: <code>[GetComponentResponse](src/AmazonIotGreengrass/Models/GetComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetComponentError](src/AmazonIotGreengrass/Errors/GetComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetComponentResponse, GetComponentError&gt;&gt; GetComponentAsResult(GetComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2335,6 +3266,34 @@ catch (ApiException<GetComponentVersionArtifactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetComponentVersionArtifactAsResult(new GetComponentVersionArtifactRequest
+{
+    Arn = "some example string",
+    ArtifactName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetComponentVersionArtifactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2353,6 +3312,8 @@ catch (ApiException<GetComponentVersionArtifactError> ex)
 **OnSuccess**: <code>[GetComponentVersionArtifactResponse](src/AmazonIotGreengrass/Models/GetComponentVersionArtifactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetComponentVersionArtifactError](src/AmazonIotGreengrass/Errors/GetComponentVersionArtifactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetComponentVersionArtifactResponse, GetComponentVersionArtifactError&gt;&gt; GetComponentVersionArtifactAsResult(GetComponentVersionArtifactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2404,6 +3365,33 @@ catch (ApiException<GetConnectivityInfoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetConnectivityInfoAsResult(new GetConnectivityInfoRequest
+{
+    ThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetConnectivityInfoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2422,6 +3410,8 @@ catch (ApiException<GetConnectivityInfoError> ex)
 **OnSuccess**: <code>[GetConnectivityInfoResponse](src/AmazonIotGreengrass/Models/GetConnectivityInfoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetConnectivityInfoError](src/AmazonIotGreengrass/Errors/GetConnectivityInfoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetConnectivityInfoResponse, GetConnectivityInfoError&gt;&gt; GetConnectivityInfoAsResult(GetConnectivityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2473,6 +3463,33 @@ catch (ApiException<GetConnectivityInfo1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetConnectivityInfo1AsResult(new GetConnectivityInfo1Request
+{
+    ThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GreengrassGetConnectivityInfoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2491,6 +3508,8 @@ catch (ApiException<GetConnectivityInfo1Error> ex)
 **OnSuccess**: <code>[GreengrassGetConnectivityInfoResponse](src/AmazonIotGreengrass/Models/GreengrassGetConnectivityInfoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetConnectivityInfo1Error](src/AmazonIotGreengrass/Errors/GetConnectivityInfo1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GreengrassGetConnectivityInfoResponse, GetConnectivityInfo1Error&gt;&gt; GetConnectivityInfo1AsResult(GetConnectivityInfo1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2542,6 +3561,33 @@ catch (ApiException<GetConnectorDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetConnectorDefinitionAsResult(new GetConnectorDefinitionRequest
+{
+    ConnectorDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetConnectorDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2560,6 +3606,8 @@ catch (ApiException<GetConnectorDefinitionError> ex)
 **OnSuccess**: <code>[GetConnectorDefinitionResponse](src/AmazonIotGreengrass/Models/GetConnectorDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetConnectorDefinitionError](src/AmazonIotGreengrass/Errors/GetConnectorDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetConnectorDefinitionResponse, GetConnectorDefinitionError&gt;&gt; GetConnectorDefinitionAsResult(GetConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2611,6 +3659,33 @@ catch (ApiException<GetCoreDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetCoreDefinitionAsResult(new GetCoreDefinitionRequest
+{
+    CoreDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCoreDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2629,6 +3704,8 @@ catch (ApiException<GetCoreDefinitionError> ex)
 **OnSuccess**: <code>[GetCoreDefinitionResponse](src/AmazonIotGreengrass/Models/GetCoreDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetCoreDefinitionError](src/AmazonIotGreengrass/Errors/GetCoreDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCoreDefinitionResponse, GetCoreDefinitionError&gt;&gt; GetCoreDefinitionAsResult(GetCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2680,6 +3757,33 @@ catch (ApiException<GetCoreDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetCoreDeviceAsResult(new GetCoreDeviceRequest
+{
+    CoreDeviceThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCoreDeviceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2698,6 +3802,8 @@ catch (ApiException<GetCoreDeviceError> ex)
 **OnSuccess**: <code>[GetCoreDeviceResponse](src/AmazonIotGreengrass/Models/GetCoreDeviceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetCoreDeviceError](src/AmazonIotGreengrass/Errors/GetCoreDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCoreDeviceResponse, GetCoreDeviceError&gt;&gt; GetCoreDeviceAsResult(GetCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2749,6 +3855,33 @@ catch (ApiException<GetDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetDeploymentAsResult(new GetDeploymentRequest
+{
+    DeploymentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDeploymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2767,6 +3900,8 @@ catch (ApiException<GetDeploymentError> ex)
 **OnSuccess**: <code>[GetDeploymentResponse](src/AmazonIotGreengrass/Models/GetDeploymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetDeploymentError](src/AmazonIotGreengrass/Errors/GetDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDeploymentResponse, GetDeploymentError&gt;&gt; GetDeploymentAsResult(GetDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2818,6 +3953,33 @@ catch (ApiException<GetDeviceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetDeviceDefinitionAsResult(new GetDeviceDefinitionRequest
+{
+    DeviceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDeviceDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2836,6 +3998,8 @@ catch (ApiException<GetDeviceDefinitionError> ex)
 **OnSuccess**: <code>[GetDeviceDefinitionResponse](src/AmazonIotGreengrass/Models/GetDeviceDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetDeviceDefinitionError](src/AmazonIotGreengrass/Errors/GetDeviceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDeviceDefinitionResponse, GetDeviceDefinitionError&gt;&gt; GetDeviceDefinitionAsResult(GetDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2887,6 +4051,33 @@ catch (ApiException<GetFunctionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetFunctionDefinitionAsResult(new GetFunctionDefinitionRequest
+{
+    FunctionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFunctionDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2905,6 +4096,8 @@ catch (ApiException<GetFunctionDefinitionError> ex)
 **OnSuccess**: <code>[GetFunctionDefinitionResponse](src/AmazonIotGreengrass/Models/GetFunctionDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetFunctionDefinitionError](src/AmazonIotGreengrass/Errors/GetFunctionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFunctionDefinitionResponse, GetFunctionDefinitionError&gt;&gt; GetFunctionDefinitionAsResult(GetFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2953,6 +4146,30 @@ catch (ApiException<GetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetGroupAsResult(new GetGroupRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2971,6 +4188,8 @@ catch (ApiException<GetGroupError> ex)
 **OnSuccess**: <code>[GetGroupResponse](src/AmazonIotGreengrass/Models/GetGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetGroupError](src/AmazonIotGreengrass/Errors/GetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGroupResponse, GetGroupError&gt;&gt; GetGroupAsResult(GetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3022,6 +4241,33 @@ catch (ApiException<GetLoggerDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetLoggerDefinitionAsResult(new GetLoggerDefinitionRequest
+{
+    LoggerDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLoggerDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3040,6 +4286,8 @@ catch (ApiException<GetLoggerDefinitionError> ex)
 **OnSuccess**: <code>[GetLoggerDefinitionResponse](src/AmazonIotGreengrass/Models/GetLoggerDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetLoggerDefinitionError](src/AmazonIotGreengrass/Errors/GetLoggerDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLoggerDefinitionResponse, GetLoggerDefinitionError&gt;&gt; GetLoggerDefinitionAsResult(GetLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3091,6 +4339,33 @@ catch (ApiException<GetResourceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetResourceDefinitionAsResult(new GetResourceDefinitionRequest
+{
+    ResourceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetResourceDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3109,6 +4384,8 @@ catch (ApiException<GetResourceDefinitionError> ex)
 **OnSuccess**: <code>[GetResourceDefinitionResponse](src/AmazonIotGreengrass/Models/GetResourceDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetResourceDefinitionError](src/AmazonIotGreengrass/Errors/GetResourceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetResourceDefinitionResponse, GetResourceDefinitionError&gt;&gt; GetResourceDefinitionAsResult(GetResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3157,6 +4434,30 @@ catch (ApiException<GetServiceRoleForAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetServiceRoleForAccountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetServiceRoleForAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInternalServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InternalServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3165,6 +4466,8 @@ catch (ApiException<GetServiceRoleForAccountError> ex)
 **OnSuccess**: <code>[GetServiceRoleForAccountResponse](src/AmazonIotGreengrass/Models/GetServiceRoleForAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetServiceRoleForAccountError](src/AmazonIotGreengrass/Errors/GetServiceRoleForAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetServiceRoleForAccountResponse, GetServiceRoleForAccountError&gt;&gt; GetServiceRoleForAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3216,6 +4519,33 @@ catch (ApiException<GetSubscriptionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.GetSubscriptionDefinitionAsResult(new GetSubscriptionDefinitionRequest
+{
+    SubscriptionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSubscriptionDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3234,6 +4564,8 @@ catch (ApiException<GetSubscriptionDefinitionError> ex)
 **OnSuccess**: <code>[GetSubscriptionDefinitionResponse](src/AmazonIotGreengrass/Models/GetSubscriptionDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetSubscriptionDefinitionError](src/AmazonIotGreengrass/Errors/GetSubscriptionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSubscriptionDefinitionResponse, GetSubscriptionDefinitionError&gt;&gt; GetSubscriptionDefinitionAsResult(GetSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3282,6 +4614,30 @@ catch (ApiException<ListBulkDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListBulkDeploymentsAsResult(new ListBulkDeploymentsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBulkDeploymentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3300,6 +4656,8 @@ catch (ApiException<ListBulkDeploymentsError> ex)
 **OnSuccess**: <code>[ListBulkDeploymentsResponse](src/AmazonIotGreengrass/Models/ListBulkDeploymentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListBulkDeploymentsError](src/AmazonIotGreengrass/Errors/ListBulkDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBulkDeploymentsResponse, ListBulkDeploymentsError&gt;&gt; ListBulkDeploymentsAsResult(ListBulkDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3349,6 +4707,31 @@ catch (ApiException<ListClientDevicesAssociatedWithCoreDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListClientDevicesAssociatedWithCoreDeviceAsResult(
+    new ListClientDevicesAssociatedWithCoreDeviceRequest { CoreDeviceThingName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListClientDevicesAssociatedWithCoreDeviceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3367,6 +4750,8 @@ catch (ApiException<ListClientDevicesAssociatedWithCoreDeviceError> ex)
 **OnSuccess**: <code>[ListClientDevicesAssociatedWithCoreDeviceResponse](src/AmazonIotGreengrass/Models/ListClientDevicesAssociatedWithCoreDeviceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListClientDevicesAssociatedWithCoreDeviceError](src/AmazonIotGreengrass/Errors/ListClientDevicesAssociatedWithCoreDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListClientDevicesAssociatedWithCoreDeviceResponse, ListClientDevicesAssociatedWithCoreDeviceError&gt;&gt; ListClientDevicesAssociatedWithCoreDeviceAsResult(ListClientDevicesAssociatedWithCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3418,6 +4803,33 @@ catch (ApiException<ListComponentVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListComponentVersionsAsResult(new ListComponentVersionsRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListComponentVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3436,6 +4848,8 @@ catch (ApiException<ListComponentVersionsError> ex)
 **OnSuccess**: <code>[ListComponentVersionsResponse](src/AmazonIotGreengrass/Models/ListComponentVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListComponentVersionsError](src/AmazonIotGreengrass/Errors/ListComponentVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListComponentVersionsResponse, ListComponentVersionsError&gt;&gt; ListComponentVersionsAsResult(ListComponentVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3484,6 +4898,30 @@ catch (ApiException<ListComponentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListComponentsAsResult(new ListComponentsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListComponentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3502,6 +4940,8 @@ catch (ApiException<ListComponentsError> ex)
 **OnSuccess**: <code>[ListComponentsResponse](src/AmazonIotGreengrass/Models/ListComponentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListComponentsError](src/AmazonIotGreengrass/Errors/ListComponentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListComponentsResponse, ListComponentsError&gt;&gt; ListComponentsAsResult(ListComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3547,6 +4987,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListConnectorDefinitionsAsResult(new ListConnectorDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3565,6 +5026,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListConnectorDefinitionsResponse](src/AmazonIotGreengrass/Models/ListConnectorDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorDefinitionsResponse, RawError&gt;&gt; ListConnectorDefinitionsAsResult(ListConnectorDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3610,6 +5073,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListCoreDefinitionsAsResult(new ListCoreDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCoreDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3628,6 +5112,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListCoreDefinitionsResponse](src/AmazonIotGreengrass/Models/ListCoreDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCoreDefinitionsResponse, RawError&gt;&gt; ListCoreDefinitionsAsResult(ListCoreDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3676,6 +5162,30 @@ catch (ApiException<ListCoreDevicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListCoreDevicesAsResult(new ListCoreDevicesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCoreDevicesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3694,6 +5204,8 @@ catch (ApiException<ListCoreDevicesError> ex)
 **OnSuccess**: <code>[ListCoreDevicesResponse](src/AmazonIotGreengrass/Models/ListCoreDevicesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListCoreDevicesError](src/AmazonIotGreengrass/Errors/ListCoreDevicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCoreDevicesResponse, ListCoreDevicesError&gt;&gt; ListCoreDevicesAsResult(ListCoreDevicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3742,6 +5254,30 @@ catch (ApiException<ListDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListDeploymentsAsResult(new ListDeploymentsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDeploymentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3760,6 +5296,8 @@ catch (ApiException<ListDeploymentsError> ex)
 **OnSuccess**: <code>[ListDeploymentsResponse](src/AmazonIotGreengrass/Models/ListDeploymentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListDeploymentsError](src/AmazonIotGreengrass/Errors/ListDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDeploymentsResponse, ListDeploymentsError&gt;&gt; ListDeploymentsAsResult(ListDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3805,6 +5343,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListDeviceDefinitionsAsResult(new ListDeviceDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDeviceDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3823,6 +5382,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListDeviceDefinitionsResponse](src/AmazonIotGreengrass/Models/ListDeviceDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDeviceDefinitionsResponse, RawError&gt;&gt; ListDeviceDefinitionsAsResult(ListDeviceDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3874,6 +5435,33 @@ catch (ApiException<ListEffectiveDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListEffectiveDeploymentsAsResult(new ListEffectiveDeploymentsRequest
+{
+    CoreDeviceThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEffectiveDeploymentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3892,6 +5480,8 @@ catch (ApiException<ListEffectiveDeploymentsError> ex)
 **OnSuccess**: <code>[ListEffectiveDeploymentsResponse](src/AmazonIotGreengrass/Models/ListEffectiveDeploymentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListEffectiveDeploymentsError](src/AmazonIotGreengrass/Errors/ListEffectiveDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEffectiveDeploymentsResponse, ListEffectiveDeploymentsError&gt;&gt; ListEffectiveDeploymentsAsResult(ListEffectiveDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3937,6 +5527,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListFunctionDefinitionsAsResult(new ListFunctionDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFunctionDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3955,6 +5566,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListFunctionDefinitionsResponse](src/AmazonIotGreengrass/Models/ListFunctionDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFunctionDefinitionsResponse, RawError&gt;&gt; ListFunctionDefinitionsAsResult(ListFunctionDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4000,6 +5613,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListGroupsAsResult(new ListGroupsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4018,6 +5652,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListGroupsResponse](src/AmazonIotGreengrass/Models/ListGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGroupsResponse, RawError&gt;&gt; ListGroupsAsResult(ListGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4069,6 +5705,33 @@ catch (ApiException<ListInstalledComponentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListInstalledComponentsAsResult(new ListInstalledComponentsRequest
+{
+    CoreDeviceThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInstalledComponentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4087,6 +5750,8 @@ catch (ApiException<ListInstalledComponentsError> ex)
 **OnSuccess**: <code>[ListInstalledComponentsResponse](src/AmazonIotGreengrass/Models/ListInstalledComponentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListInstalledComponentsError](src/AmazonIotGreengrass/Errors/ListInstalledComponentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInstalledComponentsResponse, ListInstalledComponentsError&gt;&gt; ListInstalledComponentsAsResult(ListInstalledComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4132,6 +5797,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListLoggerDefinitionsAsResult(new ListLoggerDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLoggerDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4150,6 +5836,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListLoggerDefinitionsResponse](src/AmazonIotGreengrass/Models/ListLoggerDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLoggerDefinitionsResponse, RawError&gt;&gt; ListLoggerDefinitionsAsResult(ListLoggerDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4195,6 +5883,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListResourceDefinitionsAsResult(new ListResourceDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListResourceDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4213,6 +5922,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListResourceDefinitionsResponse](src/AmazonIotGreengrass/Models/ListResourceDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListResourceDefinitionsResponse, RawError&gt;&gt; ListResourceDefinitionsAsResult(ListResourceDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4258,6 +5969,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ListSubscriptionDefinitionsAsResult(new ListSubscriptionDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSubscriptionDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4276,6 +6008,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListSubscriptionDefinitionsResponse](src/AmazonIotGreengrass/Models/ListSubscriptionDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIotGreengrass/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSubscriptionDefinitionsResponse, RawError&gt;&gt; ListSubscriptionDefinitionsAsResult(ListSubscriptionDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4324,6 +6058,30 @@ catch (ApiException<ResolveComponentCandidatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.ResolveComponentCandidatesAsResult(new ResolveComponentCandidatesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResolveComponentCandidatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4342,6 +6100,8 @@ catch (ApiException<ResolveComponentCandidatesError> ex)
 **OnSuccess**: <code>[ResolveComponentCandidatesResponse](src/AmazonIotGreengrass/Models/ResolveComponentCandidatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ResolveComponentCandidatesError](src/AmazonIotGreengrass/Errors/ResolveComponentCandidatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResolveComponentCandidatesResponse, ResolveComponentCandidatesError&gt;&gt; ResolveComponentCandidatesAsResult(ResolveComponentCandidatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4390,6 +6150,30 @@ catch (ApiException<StartBulkDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.StartBulkDeploymentAsResult(new StartBulkDeploymentRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartBulkDeploymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4408,6 +6192,8 @@ catch (ApiException<StartBulkDeploymentError> ex)
 **OnSuccess**: <code>[StartBulkDeploymentResponse](src/AmazonIotGreengrass/Models/StartBulkDeploymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[StartBulkDeploymentError](src/AmazonIotGreengrass/Errors/StartBulkDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartBulkDeploymentResponse, StartBulkDeploymentError&gt;&gt; StartBulkDeploymentAsResult(StartBulkDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4459,6 +6245,33 @@ catch (ApiException<UpdateConnectivityInfoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateConnectivityInfoAsResult(new UpdateConnectivityInfoRequest
+{
+    ThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateConnectivityInfoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4477,6 +6290,8 @@ catch (ApiException<UpdateConnectivityInfoError> ex)
 **OnSuccess**: <code>[UpdateConnectivityInfoResponse](src/AmazonIotGreengrass/Models/UpdateConnectivityInfoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectivityInfoError](src/AmazonIotGreengrass/Errors/UpdateConnectivityInfoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateConnectivityInfoResponse, UpdateConnectivityInfoError&gt;&gt; UpdateConnectivityInfoAsResult(UpdateConnectivityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4528,6 +6343,33 @@ catch (ApiException<UpdateConnectivityInfo1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateConnectivityInfo1AsResult(new UpdateConnectivityInfo1Request
+{
+    ThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GreengrassUpdateConnectivityInfoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4546,6 +6388,8 @@ catch (ApiException<UpdateConnectivityInfo1Error> ex)
 **OnSuccess**: <code>[GreengrassUpdateConnectivityInfoResponse](src/AmazonIotGreengrass/Models/GreengrassUpdateConnectivityInfoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectivityInfo1Error](src/AmazonIotGreengrass/Errors/UpdateConnectivityInfo1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GreengrassUpdateConnectivityInfoResponse, UpdateConnectivityInfo1Error&gt;&gt; UpdateConnectivityInfo1AsResult(UpdateConnectivityInfo1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4597,6 +6441,33 @@ catch (ApiException<UpdateConnectorDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateConnectorDefinitionAsResult(new UpdateConnectorDefinitionRequest
+{
+    ConnectorDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4615,6 +6486,8 @@ catch (ApiException<UpdateConnectorDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectorDefinitionError](src/AmazonIotGreengrass/Errors/UpdateConnectorDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateConnectorDefinitionError&gt;&gt; UpdateConnectorDefinitionAsResult(UpdateConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4666,6 +6539,33 @@ catch (ApiException<UpdateCoreDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateCoreDefinitionAsResult(new UpdateCoreDefinitionRequest
+{
+    CoreDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4684,6 +6584,8 @@ catch (ApiException<UpdateCoreDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateCoreDefinitionError](src/AmazonIotGreengrass/Errors/UpdateCoreDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateCoreDefinitionError&gt;&gt; UpdateCoreDefinitionAsResult(UpdateCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4735,6 +6637,33 @@ catch (ApiException<UpdateDeviceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateDeviceDefinitionAsResult(new UpdateDeviceDefinitionRequest
+{
+    DeviceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4753,6 +6682,8 @@ catch (ApiException<UpdateDeviceDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateDeviceDefinitionError](src/AmazonIotGreengrass/Errors/UpdateDeviceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateDeviceDefinitionError&gt;&gt; UpdateDeviceDefinitionAsResult(UpdateDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4804,6 +6735,33 @@ catch (ApiException<UpdateFunctionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateFunctionDefinitionAsResult(new UpdateFunctionDefinitionRequest
+{
+    FunctionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4822,6 +6780,8 @@ catch (ApiException<UpdateFunctionDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateFunctionDefinitionError](src/AmazonIotGreengrass/Errors/UpdateFunctionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateFunctionDefinitionError&gt;&gt; UpdateFunctionDefinitionAsResult(UpdateFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4870,6 +6830,30 @@ catch (ApiException<UpdateGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateGroupAsResult(new UpdateGroupRequest { GroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4888,6 +6872,8 @@ catch (ApiException<UpdateGroupError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateGroupError](src/AmazonIotGreengrass/Errors/UpdateGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateGroupError&gt;&gt; UpdateGroupAsResult(UpdateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4939,6 +6925,33 @@ catch (ApiException<UpdateLoggerDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateLoggerDefinitionAsResult(new UpdateLoggerDefinitionRequest
+{
+    LoggerDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4957,6 +6970,8 @@ catch (ApiException<UpdateLoggerDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateLoggerDefinitionError](src/AmazonIotGreengrass/Errors/UpdateLoggerDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateLoggerDefinitionError&gt;&gt; UpdateLoggerDefinitionAsResult(UpdateLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5008,6 +7023,33 @@ catch (ApiException<UpdateResourceDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateResourceDefinitionAsResult(new UpdateResourceDefinitionRequest
+{
+    ResourceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5026,6 +7068,8 @@ catch (ApiException<UpdateResourceDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateResourceDefinitionError](src/AmazonIotGreengrass/Errors/UpdateResourceDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateResourceDefinitionError&gt;&gt; UpdateResourceDefinitionAsResult(UpdateResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5077,6 +7121,33 @@ catch (ApiException<UpdateSubscriptionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Greengrass.UpdateSubscriptionDefinitionAsResult(new UpdateSubscriptionDefinitionRequest
+{
+    SubscriptionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5095,6 +7166,8 @@ catch (ApiException<UpdateSubscriptionDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateSubscriptionDefinitionError](src/AmazonIotGreengrass/Errors/UpdateSubscriptionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateSubscriptionDefinitionError&gt;&gt; UpdateSubscriptionDefinitionAsResult(UpdateSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5150,6 +7223,33 @@ catch (ApiException<GetBulkDeploymentStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetBulkDeploymentStatusAsResult(new GetBulkDeploymentStatusRequest
+{
+    BulkDeploymentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetBulkDeploymentStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5168,6 +7268,8 @@ catch (ApiException<GetBulkDeploymentStatusError> ex)
 **OnSuccess**: <code>[GetBulkDeploymentStatusResponse](src/AmazonIotGreengrass/Models/GetBulkDeploymentStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetBulkDeploymentStatusError](src/AmazonIotGreengrass/Errors/GetBulkDeploymentStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetBulkDeploymentStatusResponse, GetBulkDeploymentStatusError&gt;&gt; GetBulkDeploymentStatusAsResult(GetBulkDeploymentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5220,6 +7322,34 @@ catch (ApiException<GetDeploymentStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDeploymentStatusAsResult(new GetDeploymentStatusRequest
+{
+    DeploymentId = "some example string",
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDeploymentStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5238,6 +7368,8 @@ catch (ApiException<GetDeploymentStatusError> ex)
 **OnSuccess**: <code>[GetDeploymentStatusResponse](src/AmazonIotGreengrass/Models/GetDeploymentStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetDeploymentStatusError](src/AmazonIotGreengrass/Errors/GetDeploymentStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDeploymentStatusResponse, GetDeploymentStatusError&gt;&gt; GetDeploymentStatusAsResult(GetDeploymentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5289,6 +7421,33 @@ catch (ApiException<GetThingRuntimeConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetThingRuntimeConfigurationAsResult(new GetThingRuntimeConfigurationRequest
+{
+    ThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetThingRuntimeConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5307,6 +7466,8 @@ catch (ApiException<GetThingRuntimeConfigurationError> ex)
 **OnSuccess**: <code>[GetThingRuntimeConfigurationResponse](src/AmazonIotGreengrass/Models/GetThingRuntimeConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetThingRuntimeConfigurationError](src/AmazonIotGreengrass/Errors/GetThingRuntimeConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetThingRuntimeConfigurationResponse, GetThingRuntimeConfigurationError&gt;&gt; GetThingRuntimeConfigurationAsResult(GetThingRuntimeConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5356,6 +7517,31 @@ catch (ApiException<ListBulkDeploymentDetailedReportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListBulkDeploymentDetailedReportsAsResult(
+    new ListBulkDeploymentDetailedReportsRequest { BulkDeploymentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBulkDeploymentDetailedReportsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5374,6 +7560,8 @@ catch (ApiException<ListBulkDeploymentDetailedReportsError> ex)
 **OnSuccess**: <code>[ListBulkDeploymentDetailedReportsResponse](src/AmazonIotGreengrass/Models/ListBulkDeploymentDetailedReportsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListBulkDeploymentDetailedReportsError](src/AmazonIotGreengrass/Errors/ListBulkDeploymentDetailedReportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBulkDeploymentDetailedReportsResponse, ListBulkDeploymentDetailedReportsError&gt;&gt; ListBulkDeploymentDetailedReportsAsResult(ListBulkDeploymentDetailedReportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5425,6 +7613,33 @@ catch (ApiException<ResetDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResetDeploymentsAsResult(new ResetDeploymentsRequest
+{
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResetDeploymentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5443,6 +7658,8 @@ catch (ApiException<ResetDeploymentsError> ex)
 **OnSuccess**: <code>[ResetDeploymentsResponse](src/AmazonIotGreengrass/Models/ResetDeploymentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ResetDeploymentsError](src/AmazonIotGreengrass/Errors/ResetDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResetDeploymentsResponse, ResetDeploymentsError&gt;&gt; ResetDeploymentsAsResult(ResetDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5494,6 +7711,33 @@ catch (ApiException<StopBulkDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopBulkDeploymentAsResult(new StopBulkDeploymentRequest
+{
+    BulkDeploymentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5512,6 +7756,8 @@ catch (ApiException<StopBulkDeploymentError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[StopBulkDeploymentError](src/AmazonIotGreengrass/Errors/StopBulkDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopBulkDeploymentError&gt;&gt; StopBulkDeploymentAsResult(StopBulkDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5563,6 +7809,33 @@ catch (ApiException<UpdateThingRuntimeConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateThingRuntimeConfigurationAsResult(new UpdateThingRuntimeConfigurationRequest
+{
+    ThingName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5581,6 +7854,8 @@ catch (ApiException<UpdateThingRuntimeConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UpdateThingRuntimeConfigurationError](src/AmazonIotGreengrass/Errors/UpdateThingRuntimeConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateThingRuntimeConfigurationError&gt;&gt; UpdateThingRuntimeConfigurationAsResult(UpdateThingRuntimeConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5636,6 +7911,33 @@ catch (ApiException<AssociateRoleToGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.AssociateRoleToGroupAsResult(new AssociateRoleToGroupRequest
+{
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateRoleToGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5654,6 +7956,8 @@ catch (ApiException<AssociateRoleToGroupError> ex)
 **OnSuccess**: <code>[AssociateRoleToGroupResponse](src/AmazonIotGreengrass/Models/AssociateRoleToGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[AssociateRoleToGroupError](src/AmazonIotGreengrass/Errors/AssociateRoleToGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateRoleToGroupResponse, AssociateRoleToGroupError&gt;&gt; AssociateRoleToGroupAsResult(AssociateRoleToGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5705,6 +8009,33 @@ catch (ApiException<DisassociateRoleFromGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.DisassociateRoleFromGroupAsResult(new DisassociateRoleFromGroupRequest
+{
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateRoleFromGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5723,6 +8054,8 @@ catch (ApiException<DisassociateRoleFromGroupError> ex)
 **OnSuccess**: <code>[DisassociateRoleFromGroupResponse](src/AmazonIotGreengrass/Models/DisassociateRoleFromGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[DisassociateRoleFromGroupError](src/AmazonIotGreengrass/Errors/DisassociateRoleFromGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateRoleFromGroupResponse, DisassociateRoleFromGroupError&gt;&gt; DisassociateRoleFromGroupAsResult(DisassociateRoleFromGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5774,6 +8107,33 @@ catch (ApiException<GetAssociatedRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.GetAssociatedRoleAsResult(new GetAssociatedRoleRequest
+{
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssociatedRoleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5792,6 +8152,8 @@ catch (ApiException<GetAssociatedRoleError> ex)
 **OnSuccess**: <code>[GetAssociatedRoleResponse](src/AmazonIotGreengrass/Models/GetAssociatedRoleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetAssociatedRoleError](src/AmazonIotGreengrass/Errors/GetAssociatedRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssociatedRoleResponse, GetAssociatedRoleError&gt;&gt; GetAssociatedRoleAsResult(GetAssociatedRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5847,6 +8209,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5865,6 +8254,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonIotGreengrass/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonIotGreengrass/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5916,6 +8307,33 @@ catch (ApiException<ListTagsForResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResource1AsResult(new ListTagsForResource1Request
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GreengrassListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5934,6 +8352,8 @@ catch (ApiException<ListTagsForResource1Error> ex)
 **OnSuccess**: <code>[GreengrassListTagsForResourceResponse](src/AmazonIotGreengrass/Models/GreengrassListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource1Error](src/AmazonIotGreengrass/Errors/ListTagsForResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GreengrassListTagsForResourceResponse, ListTagsForResource1Error&gt;&gt; ListTagsForResource1AsResult(ListTagsForResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5982,6 +8402,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6000,6 +8444,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonIotGreengrass/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6048,6 +8494,30 @@ catch (ApiException<TagResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResource1AsResult(new TagResource1Request { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6066,6 +8536,8 @@ catch (ApiException<TagResource1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[TagResource1Error](src/AmazonIotGreengrass/Errors/TagResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResource1Error&gt;&gt; TagResource1AsResult(TagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6118,6 +8590,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6136,6 +8636,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonIotGreengrass/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6188,6 +8690,34 @@ catch (ApiException<UntagResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResource1AsResult(new UntagResource1Request
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6206,6 +8736,8 @@ catch (ApiException<UntagResource1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[UntagResource1Error](src/AmazonIotGreengrass/Errors/UntagResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResource1Error&gt;&gt; UntagResource1AsResult(UntagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6261,6 +8793,33 @@ catch (ApiException<CreateConnectorDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateConnectorDefinitionVersionAsResult(new CreateConnectorDefinitionVersionRequest
+{
+    ConnectorDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateConnectorDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6279,6 +8838,8 @@ catch (ApiException<CreateConnectorDefinitionVersionError> ex)
 **OnSuccess**: <code>[CreateConnectorDefinitionVersionResponse](src/AmazonIotGreengrass/Models/CreateConnectorDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateConnectorDefinitionVersionError](src/AmazonIotGreengrass/Errors/CreateConnectorDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateConnectorDefinitionVersionResponse, CreateConnectorDefinitionVersionError&gt;&gt; CreateConnectorDefinitionVersionAsResult(CreateConnectorDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6330,6 +8891,33 @@ catch (ApiException<CreateCoreDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateCoreDefinitionVersionAsResult(new CreateCoreDefinitionVersionRequest
+{
+    CoreDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCoreDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6348,6 +8936,8 @@ catch (ApiException<CreateCoreDefinitionVersionError> ex)
 **OnSuccess**: <code>[CreateCoreDefinitionVersionResponse](src/AmazonIotGreengrass/Models/CreateCoreDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateCoreDefinitionVersionError](src/AmazonIotGreengrass/Errors/CreateCoreDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCoreDefinitionVersionResponse, CreateCoreDefinitionVersionError&gt;&gt; CreateCoreDefinitionVersionAsResult(CreateCoreDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6399,6 +8989,33 @@ catch (ApiException<CreateDeviceDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateDeviceDefinitionVersionAsResult(new CreateDeviceDefinitionVersionRequest
+{
+    DeviceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDeviceDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6417,6 +9034,8 @@ catch (ApiException<CreateDeviceDefinitionVersionError> ex)
 **OnSuccess**: <code>[CreateDeviceDefinitionVersionResponse](src/AmazonIotGreengrass/Models/CreateDeviceDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateDeviceDefinitionVersionError](src/AmazonIotGreengrass/Errors/CreateDeviceDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDeviceDefinitionVersionResponse, CreateDeviceDefinitionVersionError&gt;&gt; CreateDeviceDefinitionVersionAsResult(CreateDeviceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6468,6 +9087,33 @@ catch (ApiException<CreateFunctionDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateFunctionDefinitionVersionAsResult(new CreateFunctionDefinitionVersionRequest
+{
+    FunctionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFunctionDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6486,6 +9132,8 @@ catch (ApiException<CreateFunctionDefinitionVersionError> ex)
 **OnSuccess**: <code>[CreateFunctionDefinitionVersionResponse](src/AmazonIotGreengrass/Models/CreateFunctionDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateFunctionDefinitionVersionError](src/AmazonIotGreengrass/Errors/CreateFunctionDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFunctionDefinitionVersionResponse, CreateFunctionDefinitionVersionError&gt;&gt; CreateFunctionDefinitionVersionAsResult(CreateFunctionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6537,6 +9185,33 @@ catch (ApiException<CreateGroupVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateGroupVersionAsResult(new CreateGroupVersionRequest
+{
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGroupVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6555,6 +9230,8 @@ catch (ApiException<CreateGroupVersionError> ex)
 **OnSuccess**: <code>[CreateGroupVersionResponse](src/AmazonIotGreengrass/Models/CreateGroupVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateGroupVersionError](src/AmazonIotGreengrass/Errors/CreateGroupVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGroupVersionResponse, CreateGroupVersionError&gt;&gt; CreateGroupVersionAsResult(CreateGroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6606,6 +9283,33 @@ catch (ApiException<CreateLoggerDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateLoggerDefinitionVersionAsResult(new CreateLoggerDefinitionVersionRequest
+{
+    LoggerDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLoggerDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6624,6 +9328,8 @@ catch (ApiException<CreateLoggerDefinitionVersionError> ex)
 **OnSuccess**: <code>[CreateLoggerDefinitionVersionResponse](src/AmazonIotGreengrass/Models/CreateLoggerDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateLoggerDefinitionVersionError](src/AmazonIotGreengrass/Errors/CreateLoggerDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLoggerDefinitionVersionResponse, CreateLoggerDefinitionVersionError&gt;&gt; CreateLoggerDefinitionVersionAsResult(CreateLoggerDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6675,6 +9381,33 @@ catch (ApiException<CreateResourceDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateResourceDefinitionVersionAsResult(new CreateResourceDefinitionVersionRequest
+{
+    ResourceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateResourceDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6693,6 +9426,8 @@ catch (ApiException<CreateResourceDefinitionVersionError> ex)
 **OnSuccess**: <code>[CreateResourceDefinitionVersionResponse](src/AmazonIotGreengrass/Models/CreateResourceDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateResourceDefinitionVersionError](src/AmazonIotGreengrass/Errors/CreateResourceDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateResourceDefinitionVersionResponse, CreateResourceDefinitionVersionError&gt;&gt; CreateResourceDefinitionVersionAsResult(CreateResourceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6742,6 +9477,31 @@ catch (ApiException<CreateSubscriptionDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.CreateSubscriptionDefinitionVersionAsResult(
+    new CreateSubscriptionDefinitionVersionRequest { SubscriptionDefinitionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSubscriptionDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6760,6 +9520,8 @@ catch (ApiException<CreateSubscriptionDefinitionVersionError> ex)
 **OnSuccess**: <code>[CreateSubscriptionDefinitionVersionResponse](src/AmazonIotGreengrass/Models/CreateSubscriptionDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionDefinitionVersionError](src/AmazonIotGreengrass/Errors/CreateSubscriptionDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSubscriptionDefinitionVersionResponse, CreateSubscriptionDefinitionVersionError&gt;&gt; CreateSubscriptionDefinitionVersionAsResult(CreateSubscriptionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6812,6 +9574,34 @@ catch (ApiException<GetConnectorDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetConnectorDefinitionVersionAsResult(new GetConnectorDefinitionVersionRequest
+{
+    ConnectorDefinitionId = "some example string",
+    ConnectorDefinitionVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetConnectorDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6830,6 +9620,8 @@ catch (ApiException<GetConnectorDefinitionVersionError> ex)
 **OnSuccess**: <code>[GetConnectorDefinitionVersionResponse](src/AmazonIotGreengrass/Models/GetConnectorDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetConnectorDefinitionVersionError](src/AmazonIotGreengrass/Errors/GetConnectorDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetConnectorDefinitionVersionResponse, GetConnectorDefinitionVersionError&gt;&gt; GetConnectorDefinitionVersionAsResult(GetConnectorDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6882,6 +9674,34 @@ catch (ApiException<GetCoreDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetCoreDefinitionVersionAsResult(new GetCoreDefinitionVersionRequest
+{
+    CoreDefinitionId = "some example string",
+    CoreDefinitionVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCoreDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6900,6 +9720,8 @@ catch (ApiException<GetCoreDefinitionVersionError> ex)
 **OnSuccess**: <code>[GetCoreDefinitionVersionResponse](src/AmazonIotGreengrass/Models/GetCoreDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetCoreDefinitionVersionError](src/AmazonIotGreengrass/Errors/GetCoreDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCoreDefinitionVersionResponse, GetCoreDefinitionVersionError&gt;&gt; GetCoreDefinitionVersionAsResult(GetCoreDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6952,6 +9774,34 @@ catch (ApiException<GetDeviceDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetDeviceDefinitionVersionAsResult(new GetDeviceDefinitionVersionRequest
+{
+    DeviceDefinitionId = "some example string",
+    DeviceDefinitionVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDeviceDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6970,6 +9820,8 @@ catch (ApiException<GetDeviceDefinitionVersionError> ex)
 **OnSuccess**: <code>[GetDeviceDefinitionVersionResponse](src/AmazonIotGreengrass/Models/GetDeviceDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetDeviceDefinitionVersionError](src/AmazonIotGreengrass/Errors/GetDeviceDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDeviceDefinitionVersionResponse, GetDeviceDefinitionVersionError&gt;&gt; GetDeviceDefinitionVersionAsResult(GetDeviceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7022,6 +9874,34 @@ catch (ApiException<GetFunctionDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetFunctionDefinitionVersionAsResult(new GetFunctionDefinitionVersionRequest
+{
+    FunctionDefinitionId = "some example string",
+    FunctionDefinitionVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFunctionDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7040,6 +9920,8 @@ catch (ApiException<GetFunctionDefinitionVersionError> ex)
 **OnSuccess**: <code>[GetFunctionDefinitionVersionResponse](src/AmazonIotGreengrass/Models/GetFunctionDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetFunctionDefinitionVersionError](src/AmazonIotGreengrass/Errors/GetFunctionDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFunctionDefinitionVersionResponse, GetFunctionDefinitionVersionError&gt;&gt; GetFunctionDefinitionVersionAsResult(GetFunctionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7092,6 +9974,34 @@ catch (ApiException<GetGroupVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetGroupVersionAsResult(new GetGroupVersionRequest
+{
+    GroupId = "some example string",
+    GroupVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGroupVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7110,6 +10020,8 @@ catch (ApiException<GetGroupVersionError> ex)
 **OnSuccess**: <code>[GetGroupVersionResponse](src/AmazonIotGreengrass/Models/GetGroupVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetGroupVersionError](src/AmazonIotGreengrass/Errors/GetGroupVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGroupVersionResponse, GetGroupVersionError&gt;&gt; GetGroupVersionAsResult(GetGroupVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7162,6 +10074,34 @@ catch (ApiException<GetLoggerDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetLoggerDefinitionVersionAsResult(new GetLoggerDefinitionVersionRequest
+{
+    LoggerDefinitionId = "some example string",
+    LoggerDefinitionVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLoggerDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7180,6 +10120,8 @@ catch (ApiException<GetLoggerDefinitionVersionError> ex)
 **OnSuccess**: <code>[GetLoggerDefinitionVersionResponse](src/AmazonIotGreengrass/Models/GetLoggerDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetLoggerDefinitionVersionError](src/AmazonIotGreengrass/Errors/GetLoggerDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLoggerDefinitionVersionResponse, GetLoggerDefinitionVersionError&gt;&gt; GetLoggerDefinitionVersionAsResult(GetLoggerDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7232,6 +10174,34 @@ catch (ApiException<GetResourceDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetResourceDefinitionVersionAsResult(new GetResourceDefinitionVersionRequest
+{
+    ResourceDefinitionId = "some example string",
+    ResourceDefinitionVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetResourceDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7250,6 +10220,8 @@ catch (ApiException<GetResourceDefinitionVersionError> ex)
 **OnSuccess**: <code>[GetResourceDefinitionVersionResponse](src/AmazonIotGreengrass/Models/GetResourceDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetResourceDefinitionVersionError](src/AmazonIotGreengrass/Errors/GetResourceDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetResourceDefinitionVersionResponse, GetResourceDefinitionVersionError&gt;&gt; GetResourceDefinitionVersionAsResult(GetResourceDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7302,6 +10274,34 @@ catch (ApiException<GetSubscriptionDefinitionVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.GetSubscriptionDefinitionVersionAsResult(new GetSubscriptionDefinitionVersionRequest
+{
+    SubscriptionDefinitionId = "some example string",
+    SubscriptionDefinitionVersionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSubscriptionDefinitionVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7320,6 +10320,8 @@ catch (ApiException<GetSubscriptionDefinitionVersionError> ex)
 **OnSuccess**: <code>[GetSubscriptionDefinitionVersionResponse](src/AmazonIotGreengrass/Models/GetSubscriptionDefinitionVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[GetSubscriptionDefinitionVersionError](src/AmazonIotGreengrass/Errors/GetSubscriptionDefinitionVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSubscriptionDefinitionVersionResponse, GetSubscriptionDefinitionVersionError&gt;&gt; GetSubscriptionDefinitionVersionAsResult(GetSubscriptionDefinitionVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7371,6 +10373,33 @@ catch (ApiException<ListComponentVersions2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListComponentVersions2AsResult(new ListComponentVersions2Request
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListComponentVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7389,6 +10418,8 @@ catch (ApiException<ListComponentVersions2Error> ex)
 **OnSuccess**: <code>[ListComponentVersionsResponse](src/AmazonIotGreengrass/Models/ListComponentVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListComponentVersions2Error](src/AmazonIotGreengrass/Errors/ListComponentVersions2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListComponentVersionsResponse, ListComponentVersions2Error&gt;&gt; ListComponentVersions2AsResult(ListComponentVersions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7440,6 +10471,33 @@ catch (ApiException<ListConnectorDefinitionVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListConnectorDefinitionVersionsAsResult(new ListConnectorDefinitionVersionsRequest
+{
+    ConnectorDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorDefinitionVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7458,6 +10516,8 @@ catch (ApiException<ListConnectorDefinitionVersionsError> ex)
 **OnSuccess**: <code>[ListConnectorDefinitionVersionsResponse](src/AmazonIotGreengrass/Models/ListConnectorDefinitionVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListConnectorDefinitionVersionsError](src/AmazonIotGreengrass/Errors/ListConnectorDefinitionVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorDefinitionVersionsResponse, ListConnectorDefinitionVersionsError&gt;&gt; ListConnectorDefinitionVersionsAsResult(ListConnectorDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7509,6 +10569,33 @@ catch (ApiException<ListCoreDefinitionVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListCoreDefinitionVersionsAsResult(new ListCoreDefinitionVersionsRequest
+{
+    CoreDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCoreDefinitionVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7527,6 +10614,8 @@ catch (ApiException<ListCoreDefinitionVersionsError> ex)
 **OnSuccess**: <code>[ListCoreDefinitionVersionsResponse](src/AmazonIotGreengrass/Models/ListCoreDefinitionVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListCoreDefinitionVersionsError](src/AmazonIotGreengrass/Errors/ListCoreDefinitionVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCoreDefinitionVersionsResponse, ListCoreDefinitionVersionsError&gt;&gt; ListCoreDefinitionVersionsAsResult(ListCoreDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7578,6 +10667,33 @@ catch (ApiException<ListDeviceDefinitionVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListDeviceDefinitionVersionsAsResult(new ListDeviceDefinitionVersionsRequest
+{
+    DeviceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDeviceDefinitionVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7596,6 +10712,8 @@ catch (ApiException<ListDeviceDefinitionVersionsError> ex)
 **OnSuccess**: <code>[ListDeviceDefinitionVersionsResponse](src/AmazonIotGreengrass/Models/ListDeviceDefinitionVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListDeviceDefinitionVersionsError](src/AmazonIotGreengrass/Errors/ListDeviceDefinitionVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDeviceDefinitionVersionsResponse, ListDeviceDefinitionVersionsError&gt;&gt; ListDeviceDefinitionVersionsAsResult(ListDeviceDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7647,6 +10765,33 @@ catch (ApiException<ListFunctionDefinitionVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListFunctionDefinitionVersionsAsResult(new ListFunctionDefinitionVersionsRequest
+{
+    FunctionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFunctionDefinitionVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7665,6 +10810,8 @@ catch (ApiException<ListFunctionDefinitionVersionsError> ex)
 **OnSuccess**: <code>[ListFunctionDefinitionVersionsResponse](src/AmazonIotGreengrass/Models/ListFunctionDefinitionVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListFunctionDefinitionVersionsError](src/AmazonIotGreengrass/Errors/ListFunctionDefinitionVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFunctionDefinitionVersionsResponse, ListFunctionDefinitionVersionsError&gt;&gt; ListFunctionDefinitionVersionsAsResult(ListFunctionDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7716,6 +10863,33 @@ catch (ApiException<ListGroupVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListGroupVersionsAsResult(new ListGroupVersionsRequest
+{
+    GroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGroupVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7734,6 +10908,8 @@ catch (ApiException<ListGroupVersionsError> ex)
 **OnSuccess**: <code>[ListGroupVersionsResponse](src/AmazonIotGreengrass/Models/ListGroupVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListGroupVersionsError](src/AmazonIotGreengrass/Errors/ListGroupVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGroupVersionsResponse, ListGroupVersionsError&gt;&gt; ListGroupVersionsAsResult(ListGroupVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7785,6 +10961,33 @@ catch (ApiException<ListLoggerDefinitionVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListLoggerDefinitionVersionsAsResult(new ListLoggerDefinitionVersionsRequest
+{
+    LoggerDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLoggerDefinitionVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7803,6 +11006,8 @@ catch (ApiException<ListLoggerDefinitionVersionsError> ex)
 **OnSuccess**: <code>[ListLoggerDefinitionVersionsResponse](src/AmazonIotGreengrass/Models/ListLoggerDefinitionVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListLoggerDefinitionVersionsError](src/AmazonIotGreengrass/Errors/ListLoggerDefinitionVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLoggerDefinitionVersionsResponse, ListLoggerDefinitionVersionsError&gt;&gt; ListLoggerDefinitionVersionsAsResult(ListLoggerDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7854,6 +11059,33 @@ catch (ApiException<ListResourceDefinitionVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListResourceDefinitionVersionsAsResult(new ListResourceDefinitionVersionsRequest
+{
+    ResourceDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListResourceDefinitionVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7872,6 +11104,8 @@ catch (ApiException<ListResourceDefinitionVersionsError> ex)
 **OnSuccess**: <code>[ListResourceDefinitionVersionsResponse](src/AmazonIotGreengrass/Models/ListResourceDefinitionVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListResourceDefinitionVersionsError](src/AmazonIotGreengrass/Errors/ListResourceDefinitionVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListResourceDefinitionVersionsResponse, ListResourceDefinitionVersionsError&gt;&gt; ListResourceDefinitionVersionsAsResult(ListResourceDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7921,6 +11155,31 @@ catch (ApiException<ListSubscriptionDefinitionVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Versions.ListSubscriptionDefinitionVersionsAsResult(
+    new ListSubscriptionDefinitionVersionsRequest { SubscriptionDefinitionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSubscriptionDefinitionVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7939,6 +11198,8 @@ catch (ApiException<ListSubscriptionDefinitionVersionsError> ex)
 **OnSuccess**: <code>[ListSubscriptionDefinitionVersionsResponse](src/AmazonIotGreengrass/Models/ListSubscriptionDefinitionVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotGreengrass/Core/Exceptions/ApiException.cs)&lt;[ListSubscriptionDefinitionVersionsError](src/AmazonIotGreengrass/Errors/ListSubscriptionDefinitionVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSubscriptionDefinitionVersionsResponse, ListSubscriptionDefinitionVersionsError&gt;&gt; ListSubscriptionDefinitionVersionsAsResult(ListSubscriptionDefinitionVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

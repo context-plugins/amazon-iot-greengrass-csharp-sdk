@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonIotGreengrass/Api/Operations
 - **Signature**: `GetBulkDeploymentStatus(GetBulkDeploymentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BulkDeploymentId`
 - **Returns**: `GetBulkDeploymentStatusResponse`
+- **Result**: `Task<ApiResult<GetBulkDeploymentStatusResponse, GetBulkDeploymentStatusError>> GetBulkDeploymentStatusAsResult(GetBulkDeploymentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBulkDeploymentStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Operations` · Source: `src/AmazonIotGreengrass/Api/Operations
 - **Signature**: `GetDeploymentStatus(GetDeploymentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeploymentId`, `GroupId`
 - **Returns**: `GetDeploymentStatusResponse`
+- **Result**: `Task<ApiResult<GetDeploymentStatusResponse, GetDeploymentStatusError>> GetDeploymentStatusAsResult(GetDeploymentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeploymentStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.Operations` · Source: `src/AmazonIotGreengrass/Api/Operations
 - **Signature**: `GetThingRuntimeConfiguration(GetThingRuntimeConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ThingName`
 - **Returns**: `GetThingRuntimeConfigurationResponse`
+- **Result**: `Task<ApiResult<GetThingRuntimeConfigurationResponse, GetThingRuntimeConfigurationError>> GetThingRuntimeConfigurationAsResult(GetThingRuntimeConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetThingRuntimeConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Operations` · Source: `src/AmazonIotGreengrass/Api/Operations
   - required: `BulkDeploymentId`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListBulkDeploymentDetailedReportsResponse`
+- **Result**: `Task<ApiResult<ListBulkDeploymentDetailedReportsResponse, ListBulkDeploymentDetailedReportsError>> ListBulkDeploymentDetailedReportsAsResult(ListBulkDeploymentDetailedReportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBulkDeploymentDetailedReportsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Operations` · Source: `src/AmazonIotGreengrass/Api/Operations
 - **Signature**: `ResetDeployments(ResetDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `ResetDeploymentsResponse`
+- **Result**: `Task<ApiResult<ResetDeploymentsResponse, ResetDeploymentsError>> ResetDeploymentsAsResult(ResetDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResetDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.Operations` · Source: `src/AmazonIotGreengrass/Api/Operations
 - **Signature**: `StopBulkDeployment(StopBulkDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BulkDeploymentId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopBulkDeploymentError>> StopBulkDeploymentAsResult(StopBulkDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopBulkDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +116,7 @@ Accessor: `client.Operations` · Source: `src/AmazonIotGreengrass/Api/Operations
 - **Signature**: `UpdateThingRuntimeConfiguration(UpdateThingRuntimeConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ThingName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateThingRuntimeConfigurationError>> UpdateThingRuntimeConfigurationAsResult(UpdateThingRuntimeConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateThingRuntimeConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

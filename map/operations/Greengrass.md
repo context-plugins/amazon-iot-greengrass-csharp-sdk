@@ -11,6 +11,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `AssociateServiceRoleToAccount(AssociateServiceRoleToAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AssociateServiceRoleToAccountResponse`
+- **Result**: `Task<ApiResult<AssociateServiceRoleToAccountResponse, AssociateServiceRoleToAccountError>> AssociateServiceRoleToAccountAsResult(AssociateServiceRoleToAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateServiceRoleToAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `BatchAssociateClientDeviceWithCoreDevice(BatchAssociateClientDeviceWithCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDeviceThingName`
 - **Returns**: `BatchAssociateClientDeviceWithCoreDeviceResponse`
+- **Result**: `Task<ApiResult<BatchAssociateClientDeviceWithCoreDeviceResponse, BatchAssociateClientDeviceWithCoreDeviceError>> BatchAssociateClientDeviceWithCoreDeviceAsResult(BatchAssociateClientDeviceWithCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchAssociateClientDeviceWithCoreDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `BatchDisassociateClientDeviceFromCoreDevice(BatchDisassociateClientDeviceFromCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDeviceThingName`
 - **Returns**: `BatchDisassociateClientDeviceFromCoreDeviceResponse`
+- **Result**: `Task<ApiResult<BatchDisassociateClientDeviceFromCoreDeviceResponse, BatchDisassociateClientDeviceFromCoreDeviceError>> BatchDisassociateClientDeviceFromCoreDeviceAsResult(BatchDisassociateClientDeviceFromCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDisassociateClientDeviceFromCoreDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `CancelDeployment(CancelDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeploymentId`
 - **Returns**: `CancelDeploymentResponse`
+- **Result**: `Task<ApiResult<CancelDeploymentResponse, CancelDeploymentError>> CancelDeploymentAsResult(CancelDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateComponentVersion(CreateComponentVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateComponentVersionResponse`
+- **Result**: `Task<ApiResult<CreateComponentVersionResponse, CreateComponentVersionError>> CreateComponentVersionAsResult(CreateComponentVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateComponentVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestAlreadyInProgressException([NotNullWhen(true)] out RequestAlreadyInProgressException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +117,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateConnectorDefinition(CreateConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateConnectorDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateConnectorDefinitionResponse, CreateConnectorDefinitionError>> CreateConnectorDefinitionAsResult(CreateConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateConnectorDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -128,6 +134,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateCoreDefinition(CreateCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateCoreDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateCoreDefinitionResponse, CreateCoreDefinitionError>> CreateCoreDefinitionAsResult(CreateCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCoreDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -144,6 +151,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateDeployment(CreateDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateDeploymentResponse`
+- **Result**: `Task<ApiResult<CreateDeploymentResponse, CreateDeploymentError>> CreateDeploymentAsResult(CreateDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestAlreadyInProgressException([NotNullWhen(true)] out RequestAlreadyInProgressException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +173,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateDeviceDefinition(CreateDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateDeviceDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateDeviceDefinitionResponse, CreateDeviceDefinitionError>> CreateDeviceDefinitionAsResult(CreateDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDeviceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -181,6 +190,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateFunctionDefinition(CreateFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateFunctionDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateFunctionDefinitionResponse, CreateFunctionDefinitionError>> CreateFunctionDefinitionAsResult(CreateFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFunctionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -197,6 +207,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateGroup(CreateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateGroupResponse`
+- **Result**: `Task<ApiResult<CreateGroupResponse, CreateGroupError>> CreateGroupAsResult(CreateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -213,6 +224,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLoggerDefinition(CreateLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateLoggerDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateLoggerDefinitionResponse, CreateLoggerDefinitionError>> CreateLoggerDefinitionAsResult(CreateLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLoggerDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -229,6 +241,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateResourceDefinition(CreateResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateResourceDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateResourceDefinitionResponse, CreateResourceDefinitionError>> CreateResourceDefinitionAsResult(CreateResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateResourceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -245,6 +258,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateSoftwareUpdateJob(CreateSoftwareUpdateJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateSoftwareUpdateJobResponse`
+- **Result**: `Task<ApiResult<CreateSoftwareUpdateJobResponse, CreateSoftwareUpdateJobError>> CreateSoftwareUpdateJobAsResult(CreateSoftwareUpdateJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSoftwareUpdateJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -262,6 +276,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateSubscriptionDefinition(CreateSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateSubscriptionDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateSubscriptionDefinitionResponse, CreateSubscriptionDefinitionError>> CreateSubscriptionDefinitionAsResult(CreateSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubscriptionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -279,6 +294,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteComponent(DeleteComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteComponentError>> DeleteComponentAsResult(DeleteComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -299,6 +315,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteConnectorDefinition(DeleteConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectorDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteConnectorDefinitionError>> DeleteConnectorDefinitionAsResult(DeleteConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteConnectorDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -314,6 +331,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteCoreDefinition(DeleteCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteCoreDefinitionError>> DeleteCoreDefinitionAsResult(DeleteCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCoreDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -329,6 +347,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteCoreDevice(DeleteCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDeviceThingName`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteCoreDeviceError>> DeleteCoreDeviceAsResult(DeleteCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCoreDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -349,6 +368,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteDeployment(DeleteDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeploymentId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteDeploymentError>> DeleteDeploymentAsResult(DeleteDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -369,6 +389,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteDeviceDefinition(DeleteDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeviceDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteDeviceDefinitionError>> DeleteDeviceDefinitionAsResult(DeleteDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDeviceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -384,6 +405,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteFunctionDefinition(DeleteFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FunctionDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteFunctionDefinitionError>> DeleteFunctionDefinitionAsResult(DeleteFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFunctionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -399,6 +421,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteGroup(DeleteGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteGroupError>> DeleteGroupAsResult(DeleteGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -414,6 +437,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteLoggerDefinition(DeleteLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `LoggerDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteLoggerDefinitionError>> DeleteLoggerDefinitionAsResult(DeleteLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLoggerDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -429,6 +453,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteResourceDefinition(DeleteResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteResourceDefinitionError>> DeleteResourceDefinitionAsResult(DeleteResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteResourceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -444,6 +469,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DeleteSubscriptionDefinition(DeleteSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteSubscriptionDefinitionError>> DeleteSubscriptionDefinitionAsResult(DeleteSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSubscriptionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -459,6 +485,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `DescribeComponent(DescribeComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `DescribeComponentResponse`
+- **Result**: `Task<ApiResult<DescribeComponentResponse, DescribeComponentError>> DescribeComponentAsResult(DescribeComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -478,6 +505,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `DisassociateServiceRoleFromAccount(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DisassociateServiceRoleFromAccountResponse`
+- **Result**: `Task<ApiResult<DisassociateServiceRoleFromAccountResponse, DisassociateServiceRoleFromAccountError>> DisassociateServiceRoleFromAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateServiceRoleFromAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -494,6 +522,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
   - required: `Arn`
 - **Query params (wire ← C#)**: `recipeOutputFormat` ← `RecipeOutputFormat`
 - **Returns**: `GetComponentResponse`
+- **Result**: `Task<ApiResult<GetComponentResponse, GetComponentError>> GetComponentAsResult(GetComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -516,6 +545,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
   - required: `Arn`, `ArtifactName`
 - **Query params (wire ← C#)**: `s3EndpointType` ← `S3EndpointType`
 - **Returns**: `GetComponentVersionArtifactResponse`
+- **Result**: `Task<ApiResult<GetComponentVersionArtifactResponse, GetComponentVersionArtifactError>> GetComponentVersionArtifactAsResult(GetComponentVersionArtifactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetComponentVersionArtifactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -538,6 +568,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetConnectivityInfo(GetConnectivityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ThingName`
 - **Returns**: `GetConnectivityInfoResponse`
+- **Result**: `Task<ApiResult<GetConnectivityInfoResponse, GetConnectivityInfoError>> GetConnectivityInfoAsResult(GetConnectivityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetConnectivityInfoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -555,6 +586,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetConnectivityInfo1(GetConnectivityInfo1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ThingName`
 - **Returns**: `GreengrassGetConnectivityInfoResponse`
+- **Result**: `Task<ApiResult<GreengrassGetConnectivityInfoResponse, GetConnectivityInfo1Error>> GetConnectivityInfo1AsResult(GetConnectivityInfo1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetConnectivityInfo1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -572,6 +604,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetConnectorDefinition(GetConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectorDefinitionId`
 - **Returns**: `GetConnectorDefinitionResponse`
+- **Result**: `Task<ApiResult<GetConnectorDefinitionResponse, GetConnectorDefinitionError>> GetConnectorDefinitionAsResult(GetConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetConnectorDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -588,6 +621,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetCoreDefinition(GetCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDefinitionId`
 - **Returns**: `GetCoreDefinitionResponse`
+- **Result**: `Task<ApiResult<GetCoreDefinitionResponse, GetCoreDefinitionError>> GetCoreDefinitionAsResult(GetCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCoreDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -604,6 +638,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetCoreDevice(GetCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDeviceThingName`
 - **Returns**: `GetCoreDeviceResponse`
+- **Result**: `Task<ApiResult<GetCoreDeviceResponse, GetCoreDeviceError>> GetCoreDeviceAsResult(GetCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCoreDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -624,6 +659,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetDeployment(GetDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeploymentId`
 - **Returns**: `GetDeploymentResponse`
+- **Result**: `Task<ApiResult<GetDeploymentResponse, GetDeploymentError>> GetDeploymentAsResult(GetDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -644,6 +680,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetDeviceDefinition(GetDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeviceDefinitionId`
 - **Returns**: `GetDeviceDefinitionResponse`
+- **Result**: `Task<ApiResult<GetDeviceDefinitionResponse, GetDeviceDefinitionError>> GetDeviceDefinitionAsResult(GetDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeviceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -660,6 +697,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetFunctionDefinition(GetFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FunctionDefinitionId`
 - **Returns**: `GetFunctionDefinitionResponse`
+- **Result**: `Task<ApiResult<GetFunctionDefinitionResponse, GetFunctionDefinitionError>> GetFunctionDefinitionAsResult(GetFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFunctionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -676,6 +714,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetGroup(GetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `GetGroupResponse`
+- **Result**: `Task<ApiResult<GetGroupResponse, GetGroupError>> GetGroupAsResult(GetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -692,6 +731,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetLoggerDefinition(GetLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `LoggerDefinitionId`
 - **Returns**: `GetLoggerDefinitionResponse`
+- **Result**: `Task<ApiResult<GetLoggerDefinitionResponse, GetLoggerDefinitionError>> GetLoggerDefinitionAsResult(GetLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLoggerDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -708,6 +748,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetResourceDefinition(GetResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceDefinitionId`
 - **Returns**: `GetResourceDefinitionResponse`
+- **Result**: `Task<ApiResult<GetResourceDefinitionResponse, GetResourceDefinitionError>> GetResourceDefinitionAsResult(GetResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -723,6 +764,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetServiceRoleForAccount(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetServiceRoleForAccountResponse`
+- **Result**: `Task<ApiResult<GetServiceRoleForAccountResponse, GetServiceRoleForAccountError>> GetServiceRoleForAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetServiceRoleForAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -738,6 +780,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `GetSubscriptionDefinition(GetSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionDefinitionId`
 - **Returns**: `GetSubscriptionDefinitionResponse`
+- **Result**: `Task<ApiResult<GetSubscriptionDefinitionResponse, GetSubscriptionDefinitionError>> GetSubscriptionDefinitionAsResult(GetSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSubscriptionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -754,6 +797,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListBulkDeployments(ListBulkDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListBulkDeploymentsResponse`
+- **Result**: `Task<ApiResult<ListBulkDeploymentsResponse, ListBulkDeploymentsError>> ListBulkDeploymentsAsResult(ListBulkDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBulkDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -771,6 +815,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
   - required: `CoreDeviceThingName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListClientDevicesAssociatedWithCoreDeviceResponse`
+- **Result**: `Task<ApiResult<ListClientDevicesAssociatedWithCoreDeviceResponse, ListClientDevicesAssociatedWithCoreDeviceError>> ListClientDevicesAssociatedWithCoreDeviceAsResult(ListClientDevicesAssociatedWithCoreDeviceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListClientDevicesAssociatedWithCoreDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -792,6 +837,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
   - required: `Arn`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListComponentVersionsResponse`
+- **Result**: `Task<ApiResult<ListComponentVersionsResponse, ListComponentVersionsError>> ListComponentVersionsAsResult(ListComponentVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListComponentVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -812,6 +858,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListComponents(ListComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `scope` ← `Scope`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListComponentsResponse`
+- **Result**: `Task<ApiResult<ListComponentsResponse, ListComponentsError>> ListComponentsAsResult(ListComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListComponentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -833,6 +880,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListConnectorDefinitions(ListConnectorDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListConnectorDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListConnectorDefinitionsResponse, RawError>> ListConnectorDefinitionsAsResult(ListConnectorDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -846,6 +894,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListCoreDefinitions(ListCoreDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListCoreDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListCoreDefinitionsResponse, RawError>> ListCoreDefinitionsAsResult(ListCoreDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -859,6 +908,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListCoreDevices(ListCoreDevicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `thingGroupArn` ← `ThingGroupArn`, `status` ← `Status`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `runtime` ← `Runtime`
 - **Returns**: `ListCoreDevicesResponse`
+- **Result**: `Task<ApiResult<ListCoreDevicesResponse, ListCoreDevicesError>> ListCoreDevicesAsResult(ListCoreDevicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCoreDevicesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -879,6 +929,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListDeployments(ListDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `targetArn` ← `TargetArn`, `historyFilter` ← `HistoryFilter`, `parentTargetArn` ← `ParentTargetArn`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListDeploymentsResponse`
+- **Result**: `Task<ApiResult<ListDeploymentsResponse, ListDeploymentsError>> ListDeploymentsAsResult(ListDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -899,6 +950,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListDeviceDefinitions(ListDeviceDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListDeviceDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListDeviceDefinitionsResponse, RawError>> ListDeviceDefinitionsAsResult(ListDeviceDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -913,6 +965,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
   - required: `CoreDeviceThingName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListEffectiveDeploymentsResponse`
+- **Result**: `Task<ApiResult<ListEffectiveDeploymentsResponse, ListEffectiveDeploymentsError>> ListEffectiveDeploymentsAsResult(ListEffectiveDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEffectiveDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -933,6 +986,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListFunctionDefinitions(ListFunctionDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListFunctionDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListFunctionDefinitionsResponse, RawError>> ListFunctionDefinitionsAsResult(ListFunctionDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -946,6 +1000,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListGroups(ListGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListGroupsResponse`
+- **Result**: `Task<ApiResult<ListGroupsResponse, RawError>> ListGroupsAsResult(ListGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -960,6 +1015,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
   - required: `CoreDeviceThingName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `topologyFilter` ← `TopologyFilter`
 - **Returns**: `ListInstalledComponentsResponse`
+- **Result**: `Task<ApiResult<ListInstalledComponentsResponse, ListInstalledComponentsError>> ListInstalledComponentsAsResult(ListInstalledComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInstalledComponentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -981,6 +1037,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListLoggerDefinitions(ListLoggerDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListLoggerDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListLoggerDefinitionsResponse, RawError>> ListLoggerDefinitionsAsResult(ListLoggerDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -994,6 +1051,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListResourceDefinitions(ListResourceDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListResourceDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListResourceDefinitionsResponse, RawError>> ListResourceDefinitionsAsResult(ListResourceDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -1007,6 +1065,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `ListSubscriptionDefinitions(ListSubscriptionDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`
 - **Returns**: `ListSubscriptionDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListSubscriptionDefinitionsResponse, RawError>> ListSubscriptionDefinitionsAsResult(ListSubscriptionDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -1019,6 +1078,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `ResolveComponentCandidates(ResolveComponentCandidatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ResolveComponentCandidatesResponse`
+- **Result**: `Task<ApiResult<ResolveComponentCandidatesResponse, ResolveComponentCandidatesError>> ResolveComponentCandidatesAsResult(ResolveComponentCandidatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResolveComponentCandidatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1040,6 +1100,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartBulkDeployment(StartBulkDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartBulkDeploymentResponse`
+- **Result**: `Task<ApiResult<StartBulkDeploymentResponse, StartBulkDeploymentError>> StartBulkDeploymentAsResult(StartBulkDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartBulkDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1057,6 +1118,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateConnectivityInfo(UpdateConnectivityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ThingName`
 - **Returns**: `UpdateConnectivityInfoResponse`
+- **Result**: `Task<ApiResult<UpdateConnectivityInfoResponse, UpdateConnectivityInfoError>> UpdateConnectivityInfoAsResult(UpdateConnectivityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateConnectivityInfoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1075,6 +1137,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateConnectivityInfo1(UpdateConnectivityInfo1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ThingName`
 - **Returns**: `GreengrassUpdateConnectivityInfoResponse`
+- **Result**: `Task<ApiResult<GreengrassUpdateConnectivityInfoResponse, UpdateConnectivityInfo1Error>> UpdateConnectivityInfo1AsResult(UpdateConnectivityInfo1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateConnectivityInfo1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1093,6 +1156,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateConnectorDefinition(UpdateConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectorDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateConnectorDefinitionError>> UpdateConnectorDefinitionAsResult(UpdateConnectorDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateConnectorDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1109,6 +1173,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateCoreDefinition(UpdateCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CoreDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateCoreDefinitionError>> UpdateCoreDefinitionAsResult(UpdateCoreDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCoreDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1125,6 +1190,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateDeviceDefinition(UpdateDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DeviceDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateDeviceDefinitionError>> UpdateDeviceDefinitionAsResult(UpdateDeviceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDeviceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1141,6 +1207,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateFunctionDefinition(UpdateFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FunctionDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateFunctionDefinitionError>> UpdateFunctionDefinitionAsResult(UpdateFunctionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFunctionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1157,6 +1224,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateGroup(UpdateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateGroupError>> UpdateGroupAsResult(UpdateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1173,6 +1241,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateLoggerDefinition(UpdateLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `LoggerDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateLoggerDefinitionError>> UpdateLoggerDefinitionAsResult(UpdateLoggerDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLoggerDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1189,6 +1258,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateResourceDefinition(UpdateResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateResourceDefinitionError>> UpdateResourceDefinitionAsResult(UpdateResourceDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateResourceDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1205,6 +1275,7 @@ Accessor: `client.Greengrass` · Source: `src/AmazonIotGreengrass/Api/Greengrass
 - **Signature**: `UpdateSubscriptionDefinition(UpdateSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionDefinitionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateSubscriptionDefinitionError>> UpdateSubscriptionDefinitionAsResult(UpdateSubscriptionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSubscriptionDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

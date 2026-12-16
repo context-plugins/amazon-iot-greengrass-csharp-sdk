@@ -12,6 +12,7 @@ Accessor: `client.Certificateauthorities` · Source: `src/AmazonIotGreengrass/Ap
 - **Signature**: `CreateGroupCertificateAuthority(CreateGroupCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `CreateGroupCertificateAuthorityResponse`
+- **Result**: `Task<ApiResult<CreateGroupCertificateAuthorityResponse, CreateGroupCertificateAuthorityError>> CreateGroupCertificateAuthorityAsResult(CreateGroupCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateGroupCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Certificateauthorities` · Source: `src/AmazonIotGreengrass/Ap
 - **Signature**: `GetGroupCertificateAuthority(GetGroupCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CertificateAuthorityId`, `GroupId`
 - **Returns**: `GetGroupCertificateAuthorityResponse`
+- **Result**: `Task<ApiResult<GetGroupCertificateAuthorityResponse, GetGroupCertificateAuthorityError>> GetGroupCertificateAuthorityAsResult(GetGroupCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGroupCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Certificateauthorities` · Source: `src/AmazonIotGreengrass/Ap
 - **Signature**: `GetGroupCertificateConfiguration(GetGroupCertificateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `GetGroupCertificateConfigurationResponse`
+- **Result**: `Task<ApiResult<GetGroupCertificateConfigurationResponse, GetGroupCertificateConfigurationError>> GetGroupCertificateConfigurationAsResult(GetGroupCertificateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGroupCertificateConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Certificateauthorities` · Source: `src/AmazonIotGreengrass/Ap
 - **Signature**: `ListGroupCertificateAuthorities(ListGroupCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `ListGroupCertificateAuthoritiesResponse`
+- **Result**: `Task<ApiResult<ListGroupCertificateAuthoritiesResponse, ListGroupCertificateAuthoritiesError>> ListGroupCertificateAuthoritiesAsResult(ListGroupCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGroupCertificateAuthoritiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Certificateauthorities` · Source: `src/AmazonIotGreengrass/Ap
 - **Signature**: `UpdateGroupCertificateConfiguration(UpdateGroupCertificateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
 - **Returns**: `UpdateGroupCertificateConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateGroupCertificateConfigurationResponse, UpdateGroupCertificateConfigurationError>> UpdateGroupCertificateConfigurationAsResult(UpdateGroupCertificateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateGroupCertificateConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

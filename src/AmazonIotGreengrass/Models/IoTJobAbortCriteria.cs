@@ -20,8 +20,9 @@ public record IoTJobAbortCriteria
     /// <summary>
     /// The action to perform when the criteria are met.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("action")]
-    public string Action { get; } = "CANCEL";
+    public string Action { get; private init; } = "CANCEL";
 
     /// <summary>
     /// The minimum percentage of failureType failures that occur before the job can cancel. This parameter supports up to two digits after the decimal (for example, you can specify 10.9 or 10.99, but not 10.999).
